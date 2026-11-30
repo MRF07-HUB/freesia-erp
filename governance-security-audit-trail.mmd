@@ -1,0 +1,25 @@
+flowchart TD
+    A[Employee Accesses FREESIA ERP] --> B[Employee Identity Context]
+    B --> C[Database Roles and Privileges]
+
+    C --> D[Attempted Business Operation]
+    D --> E[Validate Employee Status]
+    E --> F[Check Role Permissions]
+    F --> G[Validate Approval Authority]
+
+    G --> H{Authorised Action?}
+    H -->|No| I[Reject Operation]
+    H -->|Yes| J[Apply Business Rules]
+
+    J --> K[Validate Data Integrity]
+    K --> L{Validation Passed?}
+
+    L -->|No| M[Reject Invalid Transaction]
+    L -->|Yes| N[Commit Approved Transaction]
+
+    N --> O[Record Audit or Workflow History]
+    I --> P[Review and Management Oversight]
+    M --> P
+    O --> P
+
+    P --> Q[Management Reporting and Control Review]
