@@ -1,0 +1,28 @@
+flowchart TB
+    ERP["FREESIA ERP<br/>PostgreSQL 17"]
+
+    CORE["CORE<br/>Organisation & Shared Records"]
+    HR["HR<br/>Workforce Administration"]
+    SALES["SALES<br/>Customers, Orders & Deliveries"]
+    FINANCE["FINANCE<br/>Invoices, Payments & Controls"]
+    INVENTORY["INVENTORY<br/>Stock, Receipts & Valuation"]
+    PRODUCTION["PRODUCTION<br/>Recipes, Batches & Quality"]
+
+    ERP --> CORE
+    ERP --> HR
+    ERP --> SALES
+    ERP --> FINANCE
+    ERP --> INVENTORY
+    ERP --> PRODUCTION
+
+    CORE --> HR
+    CORE --> SALES
+    CORE --> FINANCE
+
+    SALES --> FINANCE
+    SALES --> PRODUCTION
+    SALES --> INVENTORY
+
+    FINANCE --> INVENTORY
+    INVENTORY --> PRODUCTION
+    PRODUCTION --> INVENTORY
