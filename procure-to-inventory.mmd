@@ -1,0 +1,26 @@
+flowchart TD
+    A[Department Identifies Material Need] --> B[Purchase Requisition Created]
+    B --> C[Procurement Review]
+    C --> D{Requisition Approved?}
+
+    D -->|No| E[Rejected or Returned for Revision]
+    E --> B
+
+    D -->|Yes| F[Purchase Order Created]
+    F --> G[Purchase Order Sent to Supplier]
+    G --> H[Supplier Delivers Goods]
+
+    H --> I[Goods Receipt Recorded]
+    I --> J[Quantity and Quality Inspection]
+
+    J --> K{Inspection Passed?}
+    K -->|No| L[Quarantine or Rejection]
+    L --> M[Resolve Supplier or Quality Issue]
+
+    K -->|Yes| N[Goods Accepted]
+    N --> O[Inventory Balance Updated]
+    O --> P[Inventory Valuation Updated]
+
+    P --> Q[Supplier Invoice Recorded]
+    Q --> R[Accounts Payable Review]
+    R --> S[Procurement Cycle Completed]
