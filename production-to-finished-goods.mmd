@@ -1,0 +1,27 @@
+flowchart TD
+    A[Customer Order Ready for Production] --> B[Production Planning]
+    B --> C[Select Approved Recipe]
+    C --> D[Check Ingredient Availability]
+
+    D --> E{Materials Available?}
+    E -->|No| F[Request Replenishment]
+    F --> D
+
+    E -->|Yes| G[Create Production Batch]
+    G --> H[Issue Ingredients]
+    H --> I[Record Actual Material Consumption]
+    I --> J[Execute Food Production]
+
+    J --> K[Record Finished Goods Output]
+    K --> L[Quality Inspection]
+
+    L --> M{Quality Passed?}
+    M -->|Yes| N[Release Finished Goods]
+    N --> O[Update Available Finished Goods Stock]
+
+    M -->|No| P[Move to Quarantine or Reject]
+    P --> Q[Record Quality Outcome]
+
+    O --> R[Calculate Production Variance]
+    Q --> R
+    R --> S[Production Summary and Reporting]
