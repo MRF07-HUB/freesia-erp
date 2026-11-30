@@ -1,0 +1,25 @@
+flowchart TD
+    A[Business Transactions] --> B[Sales Records]
+    A --> C[Procurement Records]
+    A --> D[Inventory Records]
+    A --> E[Production Records]
+
+    B --> F[Finance Records]
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G[Customer Invoices and Payments]
+    G --> H[Payment Verification]
+    H --> I[Financial Control Reviews]
+
+    I --> J[Period-End Reconciliation]
+    J --> K[Review Outstanding Follow-up Actions]
+    K --> L{Close Requirements Satisfied?}
+
+    L -->|No| M[Resolve Outstanding Issues]
+    M --> I
+
+    L -->|Yes| N[Management Review and Approval]
+    N --> O[Period Close Status]
+    O --> P[Management Reports and Dashboards]
