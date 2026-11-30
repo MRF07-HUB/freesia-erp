@@ -1,0 +1,32 @@
+flowchart TD
+    A[Customer Places Order] --> B[Sales Order Created]
+    B --> C{Order Validated?}
+
+    C -->|No| D[Resolve Order Issues]
+    D --> B
+
+    C -->|Yes| E[Customer Invoice Created]
+    E --> F[Payment Recorded]
+    F --> G[Payment Independently Verified]
+
+    G --> H{Payment Requirements Met?}
+    H -->|No| I[Awaiting Payment]
+    I --> F
+
+    H -->|Yes| J[Order Ready for Production]
+    J --> K[Production Batch Created]
+    K --> L[Food Production]
+    L --> M[Quality Inspection]
+
+    M --> N{Quality Passed?}
+    N -->|No| O[Quarantine / Rejection]
+    N -->|Yes| P[Finished Goods Released]
+
+    P --> Q[Delivery Prepared]
+    Q --> R[Dispatch Authorisation]
+    R --> S[Dispatched]
+    S --> T[In Transit]
+    T --> U[Delivered]
+
+    U --> V[Delivery History Recorded]
+    V --> W[Order Fulfilment Completed]
