@@ -1,0 +1,30 @@
+flowchart TD
+    A[Inventory Activity] --> B[Goods Receipts]
+    A --> C[Stock Transfers]
+    A --> D[Production Material Issues]
+    A --> E[Finished Goods Receipts]
+
+    B --> F[Update Stock Transactions]
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G[Update Inventory Balances]
+    G --> H[Calculate Inventory Valuation]
+    G --> I[Monitor Stock Levels]
+
+    I --> J{Below Minimum Stock?}
+    J -->|Yes| K[Low Stock Alert]
+    K --> L[Replenishment Review]
+
+    J -->|No| M[Routine Stock Monitoring]
+
+    G --> N[Quality and Quarantine Controls]
+    N --> O{Stock Quality Status?}
+    O -->|Accepted| P[Available Inventory]
+    O -->|Quarantined| Q[Quality Hold Location]
+
+    L --> R[Inventory Management Reporting]
+    M --> R
+    P --> R
+    Q --> R
