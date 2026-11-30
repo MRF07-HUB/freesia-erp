@@ -1,0 +1,27 @@
+flowchart TD
+    A[Organisation Structure] --> B[Departments and Roles]
+    B --> C[Employee Records]
+    C --> D[HR Administration]
+
+    D --> E[Employment Status Review]
+    E --> F[Assign Operational Responsibilities]
+
+    F --> G[Approval Authority]
+    G --> H[Employee Performs Assigned Task]
+    H --> I[Approval or Verification Request]
+
+    I --> J[Validate Employee Authority]
+    J --> K{Authorised and Active?}
+
+    K -->|No| L[Reject or Escalate Request]
+    K -->|Yes| M[Apply Segregation of Duties]
+
+    M --> N{Independent Verification Required?}
+    N -->|Yes| O[Independent Employee Verification]
+    N -->|No| P[Complete Authorised Action]
+
+    O --> Q[Record Approval and Audit History]
+    P --> Q
+    L --> Q
+
+    Q --> R[Management Oversight]
