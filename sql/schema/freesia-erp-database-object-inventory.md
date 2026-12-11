@@ -1,0 +1,1499 @@
+# FREESIA ERP — Database Object Inventory
+
+Source: `freesia-erp-schema.sql` (PostgreSQL dump inspected directly).
+Scope: application schemas `core`, `finance`, `hr`, `inventory`, `production`, and `sales`.
+
+> This inventory describes objects present in the inspected dump. It does not modify or execute anything in the database.
+
+## 1. Object counts by schema
+
+| Schema | Tables | Sequences | Views | Functions | Procedures | Indexes | Triggers | Foreign keys | Other constraints | Defaults |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| core | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 6 | 11 | 0 |
+| finance | 85 | 85 | 41 | 60 | 1 | 7 | 49 | 239 | 148 | 18 |
+| hr | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 9 | 7 | 0 |
+| inventory | 41 | 41 | 5 | 9 | 0 | 8 | 7 | 138 | 79 | 1 |
+| production | 8 | 8 | 4 | 3 | 0 | 7 | 3 | 24 | 14 | 1 |
+| sales | 33 | 33 | 1 | 10 | 0 | 2 | 9 | 81 | 42 | 0 |
+| **TOTAL** | **176** | **176** | **51** | **82** | **1** | **24** | **68** | **497** | **301** | **20** |
+
+## 2. Object names by schema
+
+### `core`
+
+### `core`
+
+**Tables (5)**
+- `departments`
+- `employees`
+- `organizational_units`
+- `system_roles`
+- `user_accounts`
+
+**Sequences (5)**
+- `departments_department_id_seq`
+- `employees_employee_id_seq`
+- `organizational_units_organizational_unit_id_seq`
+- `system_roles_role_id_seq`
+- `user_accounts_user_id_seq`
+
+**Foreign keys (6)**
+- `departments departments_manager_employee_id_fkey`
+- `employees employees_department_id_fkey`
+- `employees employees_organizational_unit_id_fkey`
+- `employees employees_reports_to_employee_id_fkey`
+- `user_accounts user_accounts_employee_id_fkey`
+- `user_accounts user_accounts_role_id_fkey`
+
+**Constraints (11)**
+- `departments departments_department_code_key`
+- `departments departments_pkey`
+- `employees employees_email_key`
+- `employees employees_pkey`
+- `organizational_units organizational_units_pkey`
+- `organizational_units organizational_units_unit_code_key`
+- `system_roles system_roles_pkey`
+- `system_roles system_roles_role_name_key`
+- `user_accounts user_accounts_employee_id_key`
+- `user_accounts user_accounts_pkey`
+- `user_accounts user_accounts_username_key`
+
+### `finance`
+
+**Tables (85)**
+- `approval_authorities`
+- `bank_reconciliation_adjustments`
+- `bank_reconciliation_exceptions`
+- `bank_reconciliation_match_history`
+- `bank_reconciliation_matches`
+- `bank_reconciliations`
+- `bank_statement_closure_cycles`
+- `bank_statement_closures`
+- `bank_statement_lines`
+- `bank_statement_reopenings`
+- `bank_statement_transactions`
+- `bank_statements`
+- `bank_transaction_corrections`
+- `bank_transactions`
+- `cash_deposits`
+- `cash_reconciliation_adjustments`
+- `cash_reconciliations`
+- `chart_of_accounts`
+- `company_bank_accounts`
+- `currencies`
+- `customer_account_statements`
+- `customer_invoices`
+- `customer_payment_receipts`
+- `customer_payment_status_history`
+- `customer_payments`
+- `customer_refunds`
+- `exchange_rates`
+- `expense_documents`
+- `expense_payments`
+- `expense_requests`
+- `financial_period_approvals`
+- `financial_period_closures`
+- `financial_period_control_templates`
+- `financial_period_follow_up_history`
+- `financial_period_follow_ups`
+- `financial_period_reconciliation_checklist`
+- `financial_periods`
+- `goods_received_note_items`
+- `goods_received_notes`
+- `journal_entries`
+- `journal_entry_lines`
+- `journal_reversals`
+- `payment_evidence`
+- `petty_cash_claim_documents`
+- `petty_cash_expense_claims`
+- `petty_cash_funds`
+- `petty_cash_replenishments`
+- `petty_cash_transactions`
+- `purchase_order_approvals`
+- `purchase_order_items`
+- `purchase_orders`
+- `purchase_request_items`
+- `purchase_requests`
+- `supplier_account_reconciliations`
+- `supplier_account_transactions`
+- `supplier_branch_contacts`
+- `supplier_branches`
+- `supplier_communications`
+- `supplier_contacts`
+- `supplier_contract_items`
+- `supplier_contract_renewals`
+- `supplier_contracts`
+- `supplier_corrective_actions`
+- `supplier_credit_note_items`
+- `supplier_credit_notes`
+- `supplier_delivery_inspections`
+- `supplier_delivery_schedules`
+- `supplier_delivery_shortages`
+- `supplier_documents`
+- `supplier_evaluations`
+- `supplier_invoice_items`
+- `supplier_invoices`
+- `supplier_payment_approvals`
+- `supplier_payment_evidence`
+- `supplier_payment_reversal_approvals`
+- `supplier_payment_reversals`
+- `supplier_payments`
+- `supplier_performance_reviews`
+- `supplier_quotation_items`
+- `supplier_quotations`
+- `supplier_reconciliation_discrepancies`
+- `supplier_restrictions`
+- `supplier_risk_assessments`
+- `supplier_selections`
+- `suppliers`
+
+**Sequences (85)**
+- `approval_authorities_authority_id_seq`
+- `bank_reconciliation_adjustments_adjustment_id_seq`
+- `bank_reconciliation_exceptions_exception_id_seq`
+- `bank_reconciliation_match_history_match_history_id_seq`
+- `bank_reconciliation_matches_reconciliation_match_id_seq`
+- `bank_reconciliations_bank_reconciliation_id_seq`
+- `bank_statement_closure_cycles_closure_cycle_id_seq`
+- `bank_statement_closures_closure_id_seq`
+- `bank_statement_lines_statement_line_id_seq`
+- `bank_statement_reopenings_reopening_id_seq`
+- `bank_statement_transactions_bank_transaction_id_seq`
+- `bank_statements_bank_statement_id_seq`
+- `bank_transaction_corrections_correction_id_seq`
+- `bank_transactions_bank_transaction_id_seq`
+- `cash_deposits_cash_deposit_id_seq`
+- `cash_reconciliation_adjustments_adjustment_id_seq`
+- `cash_reconciliations_reconciliation_id_seq`
+- `chart_of_accounts_account_id_seq`
+- `company_bank_accounts_bank_account_id_seq`
+- `currencies_currency_id_seq`
+- `customer_account_statements_statement_id_seq`
+- `customer_invoices_invoice_id_seq`
+- `customer_payment_receipts_receipt_id_seq`
+- `customer_payment_status_history_history_id_seq`
+- `customer_payments_payment_id_seq`
+- `customer_refunds_refund_id_seq`
+- `exchange_rates_exchange_rate_id_seq`
+- `expense_documents_expense_document_id_seq`
+- `expense_payments_expense_payment_id_seq`
+- `expense_requests_expense_request_id_seq`
+- `financial_period_approvals_period_approval_id_seq`
+- `financial_period_closures_period_closure_id_seq`
+- `financial_period_control_templates_template_id_seq`
+- `financial_period_follow_up_history_history_id_seq`
+- `financial_period_follow_ups_follow_up_id_seq`
+- `financial_period_reconciliation_checklist_checklist_id_seq`
+- `financial_periods_financial_period_id_seq`
+- `goods_received_note_items_grn_item_id_seq`
+- `goods_received_notes_grn_id_seq`
+- `journal_entries_journal_entry_id_seq`
+- `journal_entry_lines_journal_line_id_seq`
+- `journal_reversals_reversal_id_seq`
+- `payment_evidence_evidence_id_seq`
+- `petty_cash_claim_documents_document_id_seq`
+- `petty_cash_expense_claims_claim_id_seq`
+- `petty_cash_funds_petty_cash_fund_id_seq`
+- `petty_cash_replenishments_replenishment_id_seq`
+- `petty_cash_transactions_petty_cash_transaction_id_seq`
+- `purchase_order_approvals_approval_id_seq`
+- `purchase_order_items_purchase_order_item_id_seq`
+- `purchase_orders_purchase_order_id_seq`
+- `purchase_request_items_purchase_request_item_id_seq`
+- `purchase_requests_purchase_request_id_seq`
+- `supplier_account_reconciliations_reconciliation_id_seq`
+- `supplier_account_transactions_transaction_id_seq`
+- `supplier_branch_contacts_branch_contact_id_seq`
+- `supplier_branches_supplier_branch_id_seq`
+- `supplier_communications_communication_id_seq`
+- `supplier_contacts_supplier_contact_id_seq`
+- `supplier_contract_items_contract_item_id_seq`
+- `supplier_contract_renewals_renewal_id_seq`
+- `supplier_contracts_contract_id_seq`
+- `supplier_corrective_actions_corrective_action_id_seq`
+- `supplier_credit_note_items_credit_note_item_id_seq`
+- `supplier_credit_notes_credit_note_id_seq`
+- `supplier_delivery_inspections_inspection_id_seq`
+- `supplier_delivery_schedules_delivery_schedule_id_seq`
+- `supplier_delivery_shortages_shortage_id_seq`
+- `supplier_documents_supplier_document_id_seq`
+- `supplier_evaluations_evaluation_id_seq`
+- `supplier_invoice_items_supplier_invoice_item_id_seq`
+- `supplier_invoices_supplier_invoice_id_seq`
+- `supplier_payment_approvals_approval_id_seq`
+- `supplier_payment_evidence_evidence_id_seq`
+- `supplier_payment_reversal_approvals_reversal_approval_id_seq`
+- `supplier_payment_reversals_reversal_id_seq`
+- `supplier_payments_supplier_payment_id_seq`
+- `supplier_performance_reviews_performance_review_id_seq`
+- `supplier_quotation_items_quotation_item_id_seq`
+- `supplier_quotations_quotation_id_seq`
+- `supplier_reconciliation_discrepancies_discrepancy_id_seq`
+- `supplier_restrictions_restriction_id_seq`
+- `supplier_risk_assessments_risk_assessment_id_seq`
+- `supplier_selections_selection_id_seq`
+- `suppliers_supplier_id_seq`
+
+**Views (41)**
+- `vw_accounts_payable_dashboard`
+- `vw_accounts_payable_aging`
+- `vw_accounts_payable_aging_summary`
+- `vw_accounts_payable_management_summary`
+- `vw_bank_reconciliation_management_dashboard`
+- `vw_bank_reconciliation_audit_management`
+- `vw_bank_reconciliation_control_exceptions`
+- `vw_bank_reconciliation_control_summary`
+- `vw_bank_reconciliation_detail`
+- `vw_bank_reconciliation_exception_register`
+- `vw_bank_reconciliation_readiness`
+- `vw_bank_reconciliation_financial_control_dashboard`
+- `vw_bank_reconciliation_lifecycle_audit`
+- `vw_bank_reconciliation_summary`
+- `vw_bank_statement_closure_audit_history`
+- `vw_bank_statement_reopening_audit`
+- `vw_bank_transaction_correction_audit`
+- `vw_customer_collection_report`
+- `vw_procurement_performance`
+- `vw_procurement_dashboard_summary`
+- `vw_supplier_delivery_performance`
+- `vw_supplier_performance_v2`
+- `vw_supplier_management_dashboard`
+- `vw_procurement_management_dashboard`
+- `vw_supplier_payment_planning`
+- `vw_supplier_cash_requirements_forecast`
+- `vw_finance_management_dashboard`
+- `vw_financial_period_bank_reconciliation`
+- `vw_financial_period_checklist_progress`
+- `vw_financial_period_close_management_dashboard`
+- `vw_financial_period_control_audit`
+- `vw_financial_period_follow_up_details`
+- `vw_financial_period_follow_up_employee_dashboard`
+- `vw_financial_period_follow_up_summary`
+- `vw_financial_period_management_action_list`
+- `vw_financial_period_management_risk_dashboard`
+- `vw_financial_period_risk_by_control_dashboard`
+- `vw_management_kpi_dashboard`
+- `vw_supplier_accounts_payable`
+- `vw_supplier_payment_bank_matching`
+- `vw_supplier_performance`
+
+**Functions (60)**
+- `apply_approved_bank_transaction_correction()`
+- `apply_financial_period_approval_status()`
+- `archive_bank_reconciliation_match()`
+- `complete_bank_statement_reclosure()`
+- `decide_financial_period_approval(integer, integer, character varying, text)`
+- `generate_financial_period_checklist(integer)`
+- `guard_bank_reconciliation_match_status()`
+- `log_customer_payment_status_change()`
+- `log_follow_up_status_change()`
+- `process_approved_bank_statement_reopening()`
+- `process_approved_supplier_payment_reversal()`
+- `process_supplier_payment_reversal()`
+- `protect_bank_reconciliation_match_audit_fields()`
+- `protect_bank_reconciliation_match_deletion()`
+- `protect_bank_reconciliation_match_history()`
+- `protect_bank_reconciliation_match_identity()`
+- `protect_bank_statement_closure()`
+- `protect_bank_statement_closure_cycle()`
+- `protect_bank_statement_reopening_audit()`
+- `protect_bank_transaction_correction_audit()`
+- `protect_bank_transaction_deletion()`
+- `protect_completed_period_checklist()`
+- `protect_customer_invoice()`
+- `protect_customer_payment_verification()`
+- `protect_financial_period_closure()`
+- `protect_follow_up_resolution_timestamp()`
+- `protect_paid_payment_audit_records()`
+- `protect_period_control_review_decision()`
+- `protect_reconciled_bank_transaction()`
+- `protect_supplier_payment_reversal_approval()`
+- `protect_supplier_payment_reversal_request()`
+- `recalculate_customer_invoice_status()`
+- `reject_customer_payment(integer, integer, text)`
+- `reverse_customer_payment(integer, integer, text)`
+- `review_period_reconciliation_control(integer, integer, text)`
+- `review_period_reconciliation_control(integer, integer, character varying, text)`
+- `set_follow_up_resolution_timestamp()`
+- `set_follow_up_updated_at()`
+- `submit_financial_period_for_review(integer, integer, text)`
+- `sync_approved_payment_details()`
+- `update_period_bank_reconciliation_control(integer, integer, text, text)`
+- `validate_approval_authority()`
+- `validate_bank_reconciliation_match()`
+- `validate_bank_statement_closure()`
+- `validate_bank_statement_closure_cycle()`
+- `validate_bank_statement_reclosure()`
+- `validate_bank_statement_reopening()`
+- `validate_bank_statement_reopening_status()`
+- `validate_bank_statement_transaction_insert()`
+- `validate_bank_statement_transaction_update()`
+- `validate_bank_transaction_correction()`
+- `validate_financial_period_approval()`
+- `validate_financial_period_approval_sequence()`
+- `validate_follow_up_reopening()`
+- `validate_supplier_payment_amount()`
+- `validate_supplier_payment_approval()`
+- `validate_supplier_payment_authorization()`
+- `validate_supplier_payment_reversal()`
+- `verify_customer_payment(integer, integer)`
+- `verify_customer_payment(integer, integer, text)`
+
+**Procedures (1)**
+- `reopen_financial_period_follow_up(character varying, integer, text)`
+
+**Indexes (7)**
+- `idx_customer_payment_history_payment`
+- `idx_follow_up_history_followup_changed`
+- `idx_period_followups_assignee_status`
+- `idx_period_followups_closure`
+- `idx_period_followups_due_date`
+- `uq_approval_authority_global`
+- `uq_approval_authority_period`
+
+**Triggers (49)**
+- `bank_transaction_corrections trg_apply_approved_bank_transaction_correction`
+- `financial_period_approvals trg_apply_financial_period_approval_status`
+- `bank_reconciliation_matches trg_archive_bank_reconciliation_match`
+- `bank_statement_closure_cycles trg_complete_bank_statement_reclosure`
+- `financial_period_follow_ups trg_follow_up_resolution_timestamp`
+- `financial_period_follow_ups trg_follow_up_updated_at`
+- `bank_reconciliation_matches trg_guard_bank_reconciliation_match_status`
+- `customer_payments trg_log_customer_payment_status_change`
+- `financial_period_follow_ups trg_log_follow_up_status_change`
+- `bank_statement_reopenings trg_process_approved_bank_statement_reopening`
+- `supplier_payment_reversal_approvals trg_process_approved_supplier_payment_reversal`
+- `bank_reconciliation_matches trg_protect_bank_reconciliation_match_audit_fields`
+- `bank_reconciliation_matches trg_protect_bank_reconciliation_match_deletion`
+- `bank_reconciliation_match_history trg_protect_bank_reconciliation_match_history`
+- `bank_reconciliation_matches trg_protect_bank_reconciliation_match_identity`
+- `bank_statement_closures trg_protect_bank_statement_closure`
+- `bank_statement_closure_cycles trg_protect_bank_statement_closure_cycle`
+- `bank_statement_reopenings trg_protect_bank_statement_reopening_audit`
+- `bank_transaction_corrections trg_protect_bank_transaction_correction_audit`
+- `bank_statement_transactions trg_protect_bank_transaction_deletion`
+- `financial_period_reconciliation_checklist trg_protect_completed_period_checklist`
+- `customer_invoices trg_protect_customer_invoice`
+- `customer_payments trg_protect_customer_payment_verification`
+- `financial_period_closures trg_protect_financial_period_closure`
+- `financial_period_follow_ups trg_protect_follow_up_resolution_timestamp`
+- `supplier_payment_approvals trg_protect_paid_payment_approvals`
+- `supplier_payment_evidence trg_protect_paid_payment_evidence`
+- `financial_period_reconciliation_checklist trg_protect_period_control_review_decision`
+- `bank_statement_transactions trg_protect_reconciled_bank_transaction`
+- `supplier_payment_reversal_approvals trg_protect_supplier_payment_reversal_approval`
+- `supplier_payment_reversals trg_protect_supplier_payment_reversal_request`
+- `customer_payments trg_recalculate_customer_invoice_status`
+- `supplier_payment_approvals trg_sync_approved_payment_details`
+- `approval_authorities trg_validate_approval_authority`
+- `bank_reconciliation_matches trg_validate_bank_reconciliation_match`
+- `bank_statement_closures trg_validate_bank_statement_closure`
+- `bank_statement_closure_cycles trg_validate_bank_statement_closure_cycle`
+- `bank_statement_reopenings trg_validate_bank_statement_reopening`
+- `bank_statement_closures trg_validate_bank_statement_reopening_status`
+- `bank_statement_transactions trg_validate_bank_statement_transaction_insert`
+- `bank_statement_transactions trg_validate_bank_statement_transaction_update`
+- `bank_transaction_corrections trg_validate_bank_transaction_correction`
+- `financial_period_approvals trg_validate_financial_period_approval`
+- `financial_period_approvals trg_validate_financial_period_approval_sequence`
+- `financial_period_follow_ups trg_validate_follow_up_reopening`
+- `supplier_payments trg_validate_supplier_payment_amount`
+- `supplier_payment_approvals trg_validate_supplier_payment_approval`
+- `supplier_payments trg_validate_supplier_payment_authorization`
+- `supplier_payment_reversals trg_validate_supplier_payment_reversal`
+
+**Foreign keys (239)**
+- `approval_authorities approval_authorities_employee_id_fkey`
+- `approval_authorities approval_authorities_granted_by_fkey`
+- `approval_authorities approval_authorities_period_closure_id_fkey`
+- `bank_reconciliation_adjustments bank_reconciliation_adjustments_approved_by_fkey`
+- `bank_reconciliation_adjustments bank_reconciliation_adjustments_bank_reconciliation_id_fkey`
+- `bank_reconciliation_adjustments bank_reconciliation_adjustments_recorded_by_fkey`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_assigned_to_fkey`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_bank_transaction_id_fkey`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_related_bank_transaction_id_fkey`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_resolved_by_fkey`
+- `bank_reconciliation_match_history bank_reconciliation_match_history_action_by_fkey`
+- `bank_reconciliation_matches bank_reconciliation_matches_bank_transaction_id_fkey`
+- `bank_reconciliation_matches bank_reconciliation_matches_matched_by_fkey`
+- `bank_reconciliation_matches bank_reconciliation_matches_supplier_payment_id_fkey`
+- `bank_reconciliations bank_reconciliations_bank_statement_id_fkey`
+- `bank_reconciliations bank_reconciliations_performed_by_fkey`
+- `bank_reconciliations bank_reconciliations_reviewed_by_fkey`
+- `bank_statement_closure_cycles bank_statement_closure_cycles_closed_by_fkey`
+- `bank_statement_closure_cycles bank_statement_closure_cycles_closure_id_fkey`
+- `bank_statement_closures bank_statement_closures_closed_by_fkey`
+- `bank_statement_lines bank_statement_lines_bank_statement_id_fkey`
+- `bank_statement_lines bank_statement_lines_matched_bank_transaction_id_fkey`
+- `bank_statement_reopenings bank_statement_reopenings_approved_by_fkey`
+- `bank_statement_reopenings bank_statement_reopenings_requested_by_fkey`
+- `bank_statement_reopenings bank_statement_reopenings_statement_reference_fkey`
+- `bank_statements bank_statements_bank_account_id_fkey`
+- `bank_statements bank_statements_uploaded_by_fkey`
+- `bank_transaction_corrections bank_transaction_corrections_approved_by_fkey`
+- `bank_transaction_corrections bank_transaction_corrections_bank_transaction_id_fkey`
+- `bank_transaction_corrections bank_transaction_corrections_requested_by_fkey`
+- `bank_transactions bank_transactions_bank_account_id_fkey`
+- `bank_transactions bank_transactions_recorded_by_fkey`
+- `cash_deposits cash_deposits_bank_account_id_fkey`
+- `cash_deposits cash_deposits_bank_transaction_id_fkey`
+- `cash_deposits cash_deposits_deposited_by_fkey`
+- `cash_deposits cash_deposits_reconciliation_id_fkey`
+- `cash_deposits cash_deposits_verified_by_fkey`
+- `cash_reconciliation_adjustments cash_reconciliation_adjustments_approved_by_fkey`
+- `cash_reconciliation_adjustments cash_reconciliation_adjustments_investigated_by_fkey`
+- `cash_reconciliation_adjustments cash_reconciliation_adjustments_reconciliation_id_fkey`
+- `cash_reconciliations cash_reconciliations_counted_by_fkey`
+- `cash_reconciliations cash_reconciliations_verified_by_fkey`
+- `chart_of_accounts chart_of_accounts_parent_account_id_fkey`
+- `customer_account_statements customer_account_statements_customer_id_fkey`
+- `customer_account_statements customer_account_statements_generated_by_fkey`
+- `customer_invoices customer_invoices_customer_id_fkey`
+- `customer_invoices customer_invoices_order_id_fkey`
+- `customer_invoices customer_invoices_prepared_by_fkey`
+- `customer_invoices customer_invoices_verified_by_fkey`
+- `customer_payment_receipts customer_payment_receipts_customer_id_fkey`
+- `customer_payment_receipts customer_payment_receipts_issued_by_fkey`
+- `customer_payment_receipts customer_payment_receipts_payment_id_fkey`
+- `customer_payment_status_history customer_payment_status_history_changed_by_fkey`
+- `customer_payment_status_history customer_payment_status_history_payment_id_fkey`
+- `customer_payments customer_payments_customer_id_fkey`
+- `customer_payments customer_payments_invoice_id_fkey`
+- `customer_payments customer_payments_recorded_by_fkey`
+- `customer_payments customer_payments_verified_by_fkey`
+- `customer_refunds customer_refunds_approved_by_fkey`
+- `customer_refunds customer_refunds_customer_id_fkey`
+- `customer_refunds customer_refunds_invoice_id_fkey`
+- `customer_refunds customer_refunds_payment_id_fkey`
+- `customer_refunds customer_refunds_requested_by_fkey`
+- `customer_refunds customer_refunds_reviewed_by_fkey`
+- `exchange_rates exchange_rates_approved_by_fkey`
+- `exchange_rates exchange_rates_entered_by_fkey`
+- `exchange_rates exchange_rates_from_currency_id_fkey`
+- `exchange_rates exchange_rates_to_currency_id_fkey`
+- `expense_documents expense_documents_expense_payment_id_fkey`
+- `expense_documents expense_documents_expense_request_id_fkey`
+- `expense_documents expense_documents_uploaded_by_fkey`
+- `expense_payments expense_payments_bank_account_id_fkey`
+- `expense_payments expense_payments_bank_transaction_id_fkey`
+- `expense_payments expense_payments_expense_request_id_fkey`
+- `expense_payments expense_payments_processed_by_fkey`
+- `expense_payments expense_payments_verified_by_fkey`
+- `expense_requests expense_requests_approved_by_fkey`
+- `expense_requests expense_requests_department_id_fkey`
+- `expense_requests expense_requests_requested_by_fkey`
+- `financial_period_approvals financial_period_approvals_approved_by_fkey`
+- `financial_period_approvals financial_period_approvals_period_closure_id_fkey`
+- `financial_period_approvals financial_period_approvals_requested_by_fkey`
+- `financial_period_closures financial_period_closures_approved_by_fkey`
+- `financial_period_closures financial_period_closures_prepared_by_fkey`
+- `financial_period_closures financial_period_closures_reviewed_by_fkey`
+- `financial_period_follow_up_history financial_period_follow_up_history_changed_by_fkey`
+- `financial_period_follow_up_history financial_period_follow_up_history_follow_up_id_fkey`
+- `financial_period_follow_ups financial_period_follow_ups_assigned_to_fkey`
+- `financial_period_follow_ups financial_period_follow_ups_period_closure_id_fkey`
+- `financial_period_follow_ups financial_period_follow_ups_raised_by_fkey`
+- `financial_period_reconciliation_checklist financial_period_reconciliation_checklis_period_closure_id_fkey`
+- `financial_period_reconciliation_checklist financial_period_reconciliation_checklist_completed_by_fkey`
+- `financial_period_reconciliation_checklist financial_period_reconciliation_checklist_reviewed_by_fkey`
+- `financial_periods financial_periods_closed_by_fkey`
+- `financial_periods financial_periods_created_by_fkey`
+- `financial_periods financial_periods_reopened_by_fkey`
+- `goods_received_note_items goods_received_note_items_grn_id_fkey`
+- `goods_received_note_items goods_received_note_items_purchase_order_item_id_fkey`
+- `goods_received_notes goods_received_notes_purchase_order_id_fkey`
+- `goods_received_notes goods_received_notes_received_by_fkey`
+- `goods_received_notes goods_received_notes_supplier_id_fkey`
+- `journal_entries journal_entries_approved_by_fkey`
+- `journal_entries journal_entries_financial_period_id_fkey`
+- `journal_entries journal_entries_posted_by_fkey`
+- `journal_entries journal_entries_prepared_by_fkey`
+- `journal_entry_lines journal_entry_lines_account_id_fkey`
+- `journal_entry_lines journal_entry_lines_currency_id_fkey`
+- `journal_entry_lines journal_entry_lines_journal_entry_id_fkey`
+- `journal_reversals journal_reversals_approved_by_fkey`
+- `journal_reversals journal_reversals_original_journal_entry_id_fkey`
+- `journal_reversals journal_reversals_requested_by_fkey`
+- `journal_reversals journal_reversals_reversal_journal_entry_id_fkey`
+- `payment_evidence payment_evidence_payment_id_fkey`
+- `payment_evidence payment_evidence_uploaded_by_fkey`
+- `petty_cash_claim_documents petty_cash_claim_documents_claim_id_fkey`
+- `petty_cash_claim_documents petty_cash_claim_documents_uploaded_by_fkey`
+- `petty_cash_expense_claims petty_cash_expense_claims_employee_id_fkey`
+- `petty_cash_expense_claims petty_cash_expense_claims_petty_cash_fund_id_fkey`
+- `petty_cash_expense_claims petty_cash_expense_claims_petty_cash_transaction_id_fkey`
+- `petty_cash_expense_claims petty_cash_expense_claims_reviewed_by_fkey`
+- `petty_cash_funds petty_cash_funds_custodian_employee_id_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_approved_by_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_bank_account_id_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_bank_transaction_id_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_petty_cash_fund_id_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_processed_by_fkey`
+- `petty_cash_replenishments petty_cash_replenishments_requested_by_fkey`
+- `petty_cash_transactions petty_cash_transactions_approved_by_fkey`
+- `petty_cash_transactions petty_cash_transactions_petty_cash_fund_id_fkey`
+- `petty_cash_transactions petty_cash_transactions_recorded_by_fkey`
+- `petty_cash_transactions petty_cash_transactions_related_employee_id_fkey`
+- `petty_cash_transactions petty_cash_transactions_related_expense_request_id_fkey`
+- `purchase_order_approvals purchase_order_approvals_action_by_fkey`
+- `purchase_order_approvals purchase_order_approvals_purchase_order_id_fkey`
+- `purchase_order_items purchase_order_items_purchase_order_id_fkey`
+- `purchase_order_items purchase_order_items_purchase_request_item_id_fkey`
+- `purchase_orders purchase_orders_approved_by_fkey`
+- `purchase_orders purchase_orders_currency_id_fkey`
+- `purchase_orders purchase_orders_prepared_by_fkey`
+- `purchase_orders purchase_orders_purchase_request_id_fkey`
+- `purchase_orders purchase_orders_selection_id_fkey`
+- `purchase_orders purchase_orders_supplier_id_fkey`
+- `purchase_request_items purchase_request_items_purchase_request_id_fkey`
+- `purchase_requests purchase_requests_approved_by_fkey`
+- `purchase_requests purchase_requests_department_id_fkey`
+- `purchase_requests purchase_requests_requested_by_fkey`
+- `supplier_account_reconciliations supplier_account_reconciliations_prepared_by_fkey`
+- `supplier_account_reconciliations supplier_account_reconciliations_reviewed_by_fkey`
+- `supplier_account_reconciliations supplier_account_reconciliations_supplier_id_fkey`
+- `supplier_account_transactions supplier_account_transactions_credit_note_id_fkey`
+- `supplier_account_transactions supplier_account_transactions_currency_id_fkey`
+- `supplier_account_transactions supplier_account_transactions_recorded_by_fkey`
+- `supplier_account_transactions supplier_account_transactions_supplier_id_fkey`
+- `supplier_account_transactions supplier_account_transactions_supplier_invoice_id_fkey`
+- `supplier_account_transactions supplier_account_transactions_supplier_payment_id_fkey`
+- `supplier_branch_contacts supplier_branch_contacts_supplier_branch_id_fkey`
+- `supplier_branches supplier_branches_supplier_id_fkey`
+- `supplier_communications supplier_communications_recorded_by_fkey`
+- `supplier_communications supplier_communications_related_contract_id_fkey`
+- `supplier_communications supplier_communications_related_purchase_order_id_fkey`
+- `supplier_communications supplier_communications_supplier_id_fkey`
+- `supplier_contacts supplier_contacts_supplier_id_fkey`
+- `supplier_contract_items supplier_contract_items_contract_id_fkey`
+- `supplier_contract_renewals supplier_contract_renewals_contract_id_fkey`
+- `supplier_contract_renewals supplier_contract_renewals_requested_by_fkey`
+- `supplier_contract_renewals supplier_contract_renewals_reviewed_by_fkey`
+- `supplier_contracts supplier_contracts_approved_by_fkey`
+- `supplier_contracts supplier_contracts_currency_id_fkey`
+- `supplier_contracts supplier_contracts_prepared_by_fkey`
+- `supplier_contracts supplier_contracts_supplier_id_fkey`
+- `supplier_corrective_actions supplier_corrective_actions_related_grn_id_fkey`
+- `supplier_corrective_actions supplier_corrective_actions_related_inspection_id_fkey`
+- `supplier_corrective_actions supplier_corrective_actions_resolved_by_fkey`
+- `supplier_corrective_actions supplier_corrective_actions_responsible_employee_id_fkey`
+- `supplier_corrective_actions supplier_corrective_actions_supplier_id_fkey`
+- `supplier_credit_note_items supplier_credit_note_items_credit_note_id_fkey`
+- `supplier_credit_note_items supplier_credit_note_items_purchase_order_item_id_fkey`
+- `supplier_credit_notes supplier_credit_notes_approved_by_fkey`
+- `supplier_credit_notes supplier_credit_notes_currency_id_fkey`
+- `supplier_credit_notes supplier_credit_notes_prepared_by_fkey`
+- `supplier_credit_notes supplier_credit_notes_supplier_id_fkey`
+- `supplier_credit_notes supplier_credit_notes_supplier_invoice_id_fkey`
+- `supplier_delivery_inspections supplier_delivery_inspections_grn_id_fkey`
+- `supplier_delivery_inspections supplier_delivery_inspections_grn_item_id_fkey`
+- `supplier_delivery_inspections supplier_delivery_inspections_inspected_by_fkey`
+- `supplier_delivery_schedules supplier_delivery_schedules_purchase_order_id_fkey`
+- `supplier_delivery_schedules supplier_delivery_schedules_recorded_by_fkey`
+- `supplier_delivery_schedules supplier_delivery_schedules_supplier_branch_id_fkey`
+- `supplier_delivery_schedules supplier_delivery_schedules_supplier_id_fkey`
+- `supplier_delivery_shortages supplier_delivery_shortages_grn_item_id_fkey`
+- `supplier_delivery_shortages supplier_delivery_shortages_purchase_order_item_id_fkey`
+- `supplier_delivery_shortages supplier_delivery_shortages_reported_by_fkey`
+- `supplier_documents supplier_documents_supplier_id_fkey`
+- `supplier_documents supplier_documents_uploaded_by_fkey`
+- `supplier_documents supplier_documents_verified_by_fkey`
+- `supplier_evaluations supplier_evaluations_evaluated_by_fkey`
+- `supplier_evaluations supplier_evaluations_supplier_id_fkey`
+- `supplier_invoice_items supplier_invoice_items_purchase_order_item_id_fkey`
+- `supplier_invoice_items supplier_invoice_items_supplier_invoice_id_fkey`
+- `supplier_invoices supplier_invoices_currency_id_fkey`
+- `supplier_invoices supplier_invoices_purchase_order_id_fkey`
+- `supplier_invoices supplier_invoices_supplier_id_fkey`
+- `supplier_invoices supplier_invoices_verified_by_fkey`
+- `supplier_payment_approvals supplier_payment_approvals_action_by_fkey`
+- `supplier_payment_approvals supplier_payment_approvals_supplier_payment_id_fkey`
+- `supplier_payment_evidence supplier_payment_evidence_supplier_payment_id_fkey`
+- `supplier_payment_evidence supplier_payment_evidence_uploaded_by_fkey`
+- `supplier_payment_reversal_approvals supplier_payment_reversal_approvals_action_by_fkey`
+- `supplier_payment_reversal_approvals supplier_payment_reversal_approvals_reversal_id_fkey`
+- `supplier_payment_reversals supplier_payment_reversals_recorded_by_fkey`
+- `supplier_payment_reversals supplier_payment_reversals_supplier_payment_id_fkey`
+- `supplier_payments supplier_payments_approved_by_fkey`
+- `supplier_payments supplier_payments_currency_id_fkey`
+- `supplier_payments supplier_payments_prepared_by_fkey`
+- `supplier_payments supplier_payments_supplier_id_fkey`
+- `supplier_payments supplier_payments_supplier_invoice_id_fkey`
+- `supplier_performance_reviews supplier_performance_reviews_reviewed_by_fkey`
+- `supplier_performance_reviews supplier_performance_reviews_supplier_id_fkey`
+- `supplier_quotation_items supplier_quotation_items_purchase_request_item_id_fkey`
+- `supplier_quotation_items supplier_quotation_items_quotation_id_fkey`
+- `supplier_quotations supplier_quotations_currency_id_fkey`
+- `supplier_quotations supplier_quotations_purchase_request_id_fkey`
+- `supplier_quotations supplier_quotations_received_by_fkey`
+- `supplier_quotations supplier_quotations_supplier_id_fkey`
+- `supplier_reconciliation_discrepancies supplier_reconciliation_discrepancies_reconciliation_id_fkey`
+- `supplier_reconciliation_discrepancies supplier_reconciliation_discrepancies_resolved_by_fkey`
+- `supplier_restrictions supplier_restrictions_approved_by_fkey`
+- `supplier_restrictions supplier_restrictions_reinstated_by_fkey`
+- `supplier_restrictions supplier_restrictions_requested_by_fkey`
+- `supplier_restrictions supplier_restrictions_supplier_id_fkey`
+- `supplier_risk_assessments supplier_risk_assessments_assessed_by_fkey`
+- `supplier_risk_assessments supplier_risk_assessments_supplier_id_fkey`
+- `supplier_selections supplier_selections_purchase_request_id_fkey`
+- `supplier_selections supplier_selections_quotation_id_fkey`
+- `supplier_selections supplier_selections_reviewed_by_fkey`
+- `supplier_selections supplier_selections_selected_by_fkey`
+- `supplier_selections supplier_selections_supplier_id_fkey`
+- `suppliers suppliers_created_by_fkey`
+- `suppliers suppliers_currency_id_fkey`
+
+**Constraints (148)**
+- `approval_authorities approval_authorities_pkey`
+- `bank_reconciliation_adjustments bank_reconciliation_adjustments_adjustment_reference_key`
+- `bank_reconciliation_adjustments bank_reconciliation_adjustments_pkey`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_exception_reference_key`
+- `bank_reconciliation_exceptions bank_reconciliation_exceptions_pkey`
+- `bank_reconciliation_match_history bank_reconciliation_match_history_pkey`
+- `bank_reconciliation_matches bank_reconciliation_matches_bank_transaction_id_key`
+- `bank_reconciliation_matches bank_reconciliation_matches_pkey`
+- `bank_reconciliations bank_reconciliations_pkey`
+- `bank_reconciliations bank_reconciliations_reconciliation_reference_key`
+- `bank_statement_closure_cycles bank_statement_closure_cycles_pkey`
+- `bank_statement_closures bank_statement_closures_pkey`
+- `bank_statement_closures bank_statement_closures_statement_reference_key`
+- `bank_statement_lines bank_statement_lines_pkey`
+- `bank_statement_reopenings bank_statement_reopenings_pkey`
+- `bank_statement_transactions bank_statement_transactions_pkey`
+- `bank_statements bank_statements_pkey`
+- `bank_transaction_corrections bank_transaction_corrections_correction_reference_key`
+- `bank_transaction_corrections bank_transaction_corrections_pkey`
+- `bank_transactions bank_transactions_pkey`
+- `bank_transactions bank_transactions_transaction_reference_key`
+- `cash_deposits cash_deposits_deposit_reference_key`
+- `cash_deposits cash_deposits_pkey`
+- `cash_reconciliation_adjustments cash_reconciliation_adjustments_adjustment_reference_key`
+- `cash_reconciliation_adjustments cash_reconciliation_adjustments_pkey`
+- `cash_reconciliations cash_reconciliations_pkey`
+- `cash_reconciliations cash_reconciliations_reconciliation_date_key`
+- `cash_reconciliations cash_reconciliations_reconciliation_reference_key`
+- `chart_of_accounts chart_of_accounts_account_code_key`
+- `chart_of_accounts chart_of_accounts_pkey`
+- `company_bank_accounts company_bank_accounts_pkey`
+- `currencies currencies_currency_code_key`
+- `currencies currencies_pkey`
+- `customer_account_statements customer_account_statements_pkey`
+- `customer_account_statements customer_account_statements_statement_reference_key`
+- `customer_invoices customer_invoices_invoice_reference_key`
+- `customer_invoices customer_invoices_pkey`
+- `customer_payment_receipts customer_payment_receipts_payment_id_key`
+- `customer_payment_receipts customer_payment_receipts_pkey`
+- `customer_payment_receipts customer_payment_receipts_receipt_reference_key`
+- `customer_payment_status_history customer_payment_status_history_pkey`
+- `customer_payments customer_payments_payment_reference_key`
+- `customer_payments customer_payments_pkey`
+- `customer_refunds customer_refunds_pkey`
+- `customer_refunds customer_refunds_refund_reference_key`
+- `exchange_rates exchange_rates_pkey`
+- `expense_documents expense_documents_pkey`
+- `expense_payments expense_payments_payment_reference_key`
+- `expense_payments expense_payments_pkey`
+- `expense_requests expense_requests_expense_reference_key`
+- `expense_requests expense_requests_pkey`
+- `financial_period_approvals financial_period_approvals_pkey`
+- `financial_period_closures financial_period_closures_closure_reference_key`
+- `financial_period_closures financial_period_closures_pkey`
+- `financial_period_control_templates financial_period_control_templates_control_reference_key`
+- `financial_period_control_templates financial_period_control_templates_pkey`
+- `financial_period_follow_up_history financial_period_follow_up_history_pkey`
+- `financial_period_follow_ups financial_period_follow_ups_follow_up_reference_key`
+- `financial_period_follow_ups financial_period_follow_ups_pkey`
+- `financial_period_reconciliation_checklist financial_period_reconciliation_checklist_pkey`
+- `financial_periods financial_periods_pkey`
+- `goods_received_note_items goods_received_note_items_pkey`
+- `goods_received_notes goods_received_notes_grn_reference_key`
+- `goods_received_notes goods_received_notes_pkey`
+- `journal_entries journal_entries_journal_reference_key`
+- `journal_entries journal_entries_pkey`
+- `journal_entry_lines journal_entry_lines_pkey`
+- `journal_reversals journal_reversals_pkey`
+- `journal_reversals journal_reversals_reversal_journal_entry_id_key`
+- `payment_evidence payment_evidence_pkey`
+- `petty_cash_claim_documents petty_cash_claim_documents_pkey`
+- `petty_cash_expense_claims petty_cash_expense_claims_claim_reference_key`
+- `petty_cash_expense_claims petty_cash_expense_claims_pkey`
+- `petty_cash_funds petty_cash_funds_fund_reference_key`
+- `petty_cash_funds petty_cash_funds_pkey`
+- `petty_cash_replenishments petty_cash_replenishments_pkey`
+- `petty_cash_replenishments petty_cash_replenishments_replenishment_reference_key`
+- `petty_cash_transactions petty_cash_transactions_pkey`
+- `petty_cash_transactions petty_cash_transactions_transaction_reference_key`
+- `purchase_order_approvals purchase_order_approvals_pkey`
+- `purchase_order_items purchase_order_items_pkey`
+- `purchase_orders purchase_orders_pkey`
+- `purchase_orders purchase_orders_purchase_order_reference_key`
+- `purchase_request_items purchase_request_items_pkey`
+- `purchase_requests purchase_requests_pkey`
+- `purchase_requests purchase_requests_request_reference_key`
+- `supplier_account_reconciliations supplier_account_reconciliations_pkey`
+- `supplier_account_reconciliations supplier_account_reconciliations_reconciliation_reference_key`
+- `supplier_account_transactions supplier_account_transactions_pkey`
+- `supplier_account_transactions supplier_account_transactions_transaction_reference_key`
+- `supplier_branch_contacts supplier_branch_contacts_pkey`
+- `supplier_branches supplier_branches_pkey`
+- `supplier_communications supplier_communications_communication_reference_key`
+- `supplier_communications supplier_communications_pkey`
+- `supplier_contacts supplier_contacts_pkey`
+- `supplier_contract_items supplier_contract_items_pkey`
+- `supplier_contract_renewals supplier_contract_renewals_pkey`
+- `supplier_contract_renewals supplier_contract_renewals_renewal_reference_key`
+- `supplier_contracts supplier_contracts_contract_reference_key`
+- `supplier_contracts supplier_contracts_pkey`
+- `supplier_corrective_actions supplier_corrective_actions_issue_reference_key`
+- `supplier_corrective_actions supplier_corrective_actions_pkey`
+- `supplier_credit_note_items supplier_credit_note_items_pkey`
+- `supplier_credit_notes supplier_credit_notes_credit_note_reference_key`
+- `supplier_credit_notes supplier_credit_notes_pkey`
+- `supplier_delivery_inspections supplier_delivery_inspections_pkey`
+- `supplier_delivery_schedules supplier_delivery_schedules_pkey`
+- `supplier_delivery_shortages supplier_delivery_shortages_pkey`
+- `supplier_documents supplier_documents_pkey`
+- `supplier_evaluations supplier_evaluations_pkey`
+- `supplier_invoice_items supplier_invoice_items_pkey`
+- `supplier_invoices supplier_invoices_invoice_reference_key`
+- `supplier_invoices supplier_invoices_pkey`
+- `supplier_payment_approvals supplier_payment_approvals_pkey`
+- `supplier_payment_evidence supplier_payment_evidence_pkey`
+- `supplier_payment_reversal_approvals supplier_payment_reversal_approvals_pkey`
+- `supplier_payment_reversal_approvals supplier_payment_reversal_approvals_reversal_id_key`
+- `supplier_payment_reversals supplier_payment_reversals_pkey`
+- `supplier_payment_reversals supplier_payment_reversals_reversal_reference_key`
+- `supplier_payment_reversals supplier_payment_reversals_supplier_payment_id_key`
+- `supplier_payments supplier_payments_payment_reference_key`
+- `supplier_payments supplier_payments_pkey`
+- `supplier_performance_reviews supplier_performance_reviews_pkey`
+- `supplier_quotation_items supplier_quotation_items_pkey`
+- `supplier_quotations supplier_quotations_pkey`
+- `supplier_quotations supplier_quotations_quotation_reference_key`
+- `supplier_reconciliation_discrepancies supplier_reconciliation_discrepancies_pkey`
+- `supplier_restrictions supplier_restrictions_pkey`
+- `supplier_restrictions supplier_restrictions_restriction_reference_key`
+- `supplier_risk_assessments supplier_risk_assessments_assessment_reference_key`
+- `supplier_risk_assessments supplier_risk_assessments_pkey`
+- `supplier_selections supplier_selections_pkey`
+- `supplier_selections supplier_selections_selection_reference_key`
+- `suppliers suppliers_pkey`
+- `suppliers suppliers_supplier_reference_key`
+- `bank_statements uq_bank_statement_reference`
+- `bank_statement_transactions uq_bank_statement_transaction`
+- `exchange_rates uq_exchange_rate_effective_date`
+- `financial_period_approvals uq_financial_period_approval_stage`
+- `journal_entry_lines uq_journal_line_number`
+- `financial_period_reconciliation_checklist uq_period_control`
+- `supplier_selections uq_purchase_request_quotation_selection`
+- `supplier_quotation_items uq_quotation_request_item`
+- `bank_statement_closure_cycles uq_statement_closure_cycle`
+- `supplier_branches uq_supplier_branch_code`
+- `supplier_credit_notes uq_supplier_credit_note_number`
+- `supplier_invoices uq_supplier_invoice_number`
+- `supplier_performance_reviews uq_supplier_review_period`
+
+### `hr`
+
+**Tables (4)**
+- `employee_attendance`
+- `employee_leave_requests`
+- `employee_payroll`
+- `salary_payments`
+
+**Sequences (4)**
+- `employee_attendance_attendance_id_seq`
+- `employee_leave_requests_leave_request_id_seq`
+- `employee_payroll_payroll_id_seq`
+- `salary_payments_salary_payment_id_seq`
+
+**Foreign keys (9)**
+- `employee_attendance employee_attendance_employee_id_fkey`
+- `employee_attendance employee_attendance_recorded_by_fkey`
+- `employee_leave_requests employee_leave_requests_approved_by_fkey`
+- `employee_leave_requests employee_leave_requests_employee_id_fkey`
+- `employee_payroll employee_payroll_approved_by_fkey`
+- `employee_payroll employee_payroll_employee_id_fkey`
+- `employee_payroll employee_payroll_prepared_by_fkey`
+- `salary_payments salary_payments_payroll_id_fkey`
+- `salary_payments salary_payments_recorded_by_fkey`
+
+**Constraints (7)**
+- `employee_attendance employee_attendance_pkey`
+- `employee_leave_requests employee_leave_requests_pkey`
+- `employee_payroll employee_payroll_pkey`
+- `salary_payments salary_payments_payment_reference_key`
+- `salary_payments salary_payments_pkey`
+- `employee_attendance uq_employee_attendance_date`
+- `employee_payroll uq_employee_payroll_month`
+
+### `inventory`
+
+**Tables (41)**
+- `goods_receipt_items`
+- `goods_receipts`
+- `batch_storage`
+- `cycle_count_schedules`
+- `expired_stock`
+- `expiry_monitoring`
+- `inventory_approvals`
+- `inventory_audit_logs`
+- `inventory_documents`
+- `inventory_valuations`
+- `item_categories`
+- `item_costs`
+- `item_reorder_settings`
+- `item_unit_conversions`
+- `items`
+- `meal_inventory_mappings`
+- `quality_releases`
+- `reorder_history`
+- `stock_adjustments`
+- `stock_alerts`
+- `stock_balances`
+- `stock_batches`
+- `stock_issues`
+- `stock_movement_approvals`
+- `stock_movements`
+- `stock_receipt_inspections`
+- `stock_reconciliation_items`
+- `stock_reconciliations`
+- `stock_replenishment_requests`
+- `stock_reservations`
+- `stock_returns`
+- `stock_transfer_history`
+- `stock_transfers`
+- `stock_wastage`
+- `stocktake_items`
+- `stocktakes`
+- `storage_locations`
+- `temperature_logs`
+- `unit_conversions`
+- `units_of_measure`
+- `warehouses`
+
+**Sequences (41)**
+- `batch_storage_batch_storage_id_seq`
+- `cycle_count_schedules_schedule_id_seq`
+- `expired_stock_expired_stock_id_seq`
+- `expiry_monitoring_expiry_monitoring_id_seq`
+- `goods_receipt_items_goods_receipt_item_id_seq`
+- `goods_receipts_goods_receipt_id_seq`
+- `inventory_approvals_inventory_approval_id_seq`
+- `inventory_audit_logs_audit_log_id_seq`
+- `inventory_documents_inventory_document_id_seq`
+- `inventory_valuations_valuation_id_seq`
+- `item_categories_category_id_seq`
+- `item_costs_item_cost_id_seq`
+- `item_reorder_settings_reorder_setting_id_seq`
+- `item_unit_conversions_item_unit_conversion_id_seq`
+- `items_item_id_seq`
+- `meal_inventory_mappings_mapping_id_seq`
+- `quality_releases_quality_release_id_seq`
+- `reorder_history_reorder_history_id_seq`
+- `stock_adjustments_adjustment_id_seq`
+- `stock_alerts_stock_alert_id_seq`
+- `stock_balances_stock_balance_id_seq`
+- `stock_batches_batch_id_seq`
+- `stock_issues_stock_issue_id_seq`
+- `stock_movement_approvals_movement_approval_id_seq`
+- `stock_movements_stock_movement_id_seq`
+- `stock_receipt_inspections_inspection_id_seq`
+- `stock_reconciliation_items_reconciliation_item_id_seq`
+- `stock_reconciliations_reconciliation_id_seq`
+- `stock_replenishment_requests_replenishment_request_id_seq`
+- `stock_reservations_reservation_id_seq`
+- `stock_returns_stock_return_id_seq`
+- `stock_transfer_history_transfer_history_id_seq`
+- `stock_transfers_stock_transfer_id_seq`
+- `stock_wastage_wastage_id_seq`
+- `stocktake_items_stocktake_item_id_seq`
+- `stocktakes_stocktake_id_seq`
+- `storage_locations_storage_location_id_seq`
+- `temperature_logs_temperature_log_id_seq`
+- `unit_conversions_conversion_id_seq`
+- `units_of_measure_unit_id_seq`
+- `warehouses_warehouse_id_seq`
+
+**Views (5)**
+- `vw_inventory_performance`
+- `vw_inventory_valuation_report`
+- `vw_inventory_valuation_summary`
+- `vw_low_stock`
+- `vw_stock_summary`
+
+**Functions (9)**
+- `execute_quality_release(integer, integer)`
+- `post_goods_receipt(integer, integer)`
+- `refresh_location_stock_availability()`
+- `sync_quality_release_approval()`
+- `update_stock_balance_availability()`
+- `validate_quality_release_approval()`
+- `validate_quality_release_batch()`
+- `validate_quality_release_execution()`
+- `validate_quality_release_quantity()`
+
+**Indexes (8)**
+- `idx_quality_releases_inspection`
+- `idx_quality_releases_production_batch`
+- `idx_quality_releases_status`
+- `idx_quality_releases_stock_batch`
+- `idx_quality_releases_submitted_at`
+- `idx_stock_movements_batch_item`
+- `uq_active_default_meal_mapping`
+- `uq_inventory_approval_quality_release`
+
+**Triggers (7)**
+- `storage_locations trg_refresh_location_stock_availability`
+- `inventory_approvals trg_sync_quality_release_approval`
+- `stock_balances trg_update_stock_balance_availability`
+- `inventory_approvals trg_validate_quality_release_approval`
+- `quality_releases trg_validate_quality_release_batch`
+- `quality_releases trg_validate_quality_release_execution`
+- `quality_releases trg_validate_quality_release_quantity`
+
+**Foreign keys (138)**
+- `batch_storage batch_storage_batch_id_fkey`
+- `batch_storage batch_storage_storage_location_id_fkey`
+- `cycle_count_schedules cycle_count_schedules_assigned_to_fkey`
+- `cycle_count_schedules cycle_count_schedules_item_id_fkey`
+- `cycle_count_schedules cycle_count_schedules_storage_location_id_fkey`
+- `expired_stock expired_stock_approved_by_fkey`
+- `expired_stock expired_stock_batch_id_fkey`
+- `expired_stock expired_stock_identified_by_fkey`
+- `expired_stock expired_stock_item_id_fkey`
+- `expired_stock expired_stock_storage_location_id_fkey`
+- `expired_stock expired_stock_verified_by_fkey`
+- `expiry_monitoring expiry_monitoring_acknowledged_by_fkey`
+- `expiry_monitoring expiry_monitoring_batch_id_fkey`
+- `expiry_monitoring expiry_monitoring_item_id_fkey`
+- `meal_inventory_mappings fk_meal_inventory_mapping_item`
+- `meal_inventory_mappings fk_meal_inventory_mapping_meal`
+- `quality_releases fk_quality_release_approval`
+- `quality_releases fk_quality_release_destination_location`
+- `quality_releases fk_quality_release_executed_by`
+- `quality_releases fk_quality_release_inspection`
+- `quality_releases fk_quality_release_production_batch`
+- `quality_releases fk_quality_release_source_location`
+- `quality_releases fk_quality_release_stock_batch`
+- `quality_releases fk_quality_release_submitted_by`
+- `stock_batches fk_stock_batches_production_batch`
+- `stock_movements fk_stock_movement_batch_item`
+- `goods_receipt_items goods_receipt_items_goods_receipt_id_fkey`
+- `goods_receipt_items goods_receipt_items_item_id_fkey`
+- `goods_receipt_items goods_receipt_items_purchase_order_item_id_fkey`
+- `goods_receipt_items goods_receipt_items_unit_id_fkey`
+- `goods_receipts goods_receipts_purchase_order_id_fkey`
+- `goods_receipts goods_receipts_received_by_fkey`
+- `goods_receipts goods_receipts_supplier_id_fkey`
+- `inventory_approvals inventory_approvals_reviewed_by_fkey`
+- `inventory_approvals inventory_approvals_submitted_by_fkey`
+- `inventory_audit_logs inventory_audit_logs_changed_by_fkey`
+- `inventory_documents inventory_documents_uploaded_by_fkey`
+- `inventory_valuations inventory_valuations_approved_by_fkey`
+- `inventory_valuations inventory_valuations_currency_id_fkey`
+- `inventory_valuations inventory_valuations_item_id_fkey`
+- `inventory_valuations inventory_valuations_prepared_by_fkey`
+- `inventory_valuations inventory_valuations_storage_location_id_fkey`
+- `item_costs item_costs_currency_id_fkey`
+- `item_costs item_costs_item_id_fkey`
+- `item_costs item_costs_recorded_by_fkey`
+- `item_reorder_settings item_reorder_settings_item_id_fkey`
+- `item_reorder_settings item_reorder_settings_preferred_supplier_id_fkey`
+- `item_unit_conversions item_unit_conversions_from_unit_id_fkey`
+- `item_unit_conversions item_unit_conversions_item_id_fkey`
+- `item_unit_conversions item_unit_conversions_to_unit_id_fkey`
+- `items items_category_id_fkey`
+- `items items_stock_unit_id_fkey`
+- `quality_releases quality_releases_stock_movement_id_fkey`
+- `reorder_history reorder_history_item_id_fkey`
+- `reorder_history reorder_history_recorded_by_fkey`
+- `reorder_history reorder_history_reorder_setting_id_fkey`
+- `reorder_history reorder_history_replenishment_request_id_fkey`
+- `reorder_history reorder_history_stock_alert_id_fkey`
+- `stock_adjustments stock_adjustments_approved_by_fkey`
+- `stock_adjustments stock_adjustments_batch_id_fkey`
+- `stock_adjustments stock_adjustments_item_id_fkey`
+- `stock_adjustments stock_adjustments_requested_by_fkey`
+- `stock_adjustments stock_adjustments_storage_location_id_fkey`
+- `stock_alerts stock_alerts_acknowledged_by_fkey`
+- `stock_alerts stock_alerts_item_id_fkey`
+- `stock_alerts stock_alerts_storage_location_id_fkey`
+- `stock_balances stock_balances_item_id_fkey`
+- `stock_balances stock_balances_storage_location_id_fkey`
+- `stock_batches stock_batches_goods_receipt_item_id_fkey`
+- `stock_batches stock_batches_item_id_fkey`
+- `stock_issues stock_issues_issued_by_fkey`
+- `stock_issues stock_issues_item_id_fkey`
+- `stock_issues stock_issues_order_id_fkey`
+- `stock_issues stock_issues_received_by_fkey`
+- `stock_issues stock_issues_reservation_id_fkey`
+- `stock_issues stock_issues_storage_location_id_fkey`
+- `stock_movement_approvals stock_movement_approvals_reviewed_by_fkey`
+- `stock_movement_approvals stock_movement_approvals_stock_movement_id_fkey`
+- `stock_movement_approvals stock_movement_approvals_submitted_by_fkey`
+- `stock_movements stock_movements_from_location_id_fkey`
+- `stock_movements stock_movements_item_id_fkey`
+- `stock_movements stock_movements_recorded_by_fkey`
+- `stock_movements stock_movements_to_location_id_fkey`
+- `stock_receipt_inspections stock_receipt_inspections_goods_receipt_item_id_fkey`
+- `stock_receipt_inspections stock_receipt_inspections_inspected_by_fkey`
+- `stock_reconciliation_items stock_reconciliation_items_item_id_fkey`
+- `stock_reconciliation_items stock_reconciliation_items_reconciliation_id_fkey`
+- `stock_reconciliation_items stock_reconciliation_items_resolved_by_fkey`
+- `stock_reconciliation_items stock_reconciliation_items_stocktake_item_id_fkey`
+- `stock_reconciliations stock_reconciliations_approved_by_fkey`
+- `stock_reconciliations stock_reconciliations_prepared_by_fkey`
+- `stock_reconciliations stock_reconciliations_reviewed_by_fkey`
+- `stock_reconciliations stock_reconciliations_stocktake_id_fkey`
+- `stock_replenishment_requests stock_replenishment_requests_item_id_fkey`
+- `stock_replenishment_requests stock_replenishment_requests_purchase_request_id_fkey`
+- `stock_replenishment_requests stock_replenishment_requests_requested_by_fkey`
+- `stock_replenishment_requests stock_replenishment_requests_stock_alert_id_fkey`
+- `stock_reservations stock_reservations_batch_id_fkey`
+- `stock_reservations stock_reservations_item_id_fkey`
+- `stock_reservations stock_reservations_order_id_fkey`
+- `stock_reservations stock_reservations_reserved_by_fkey`
+- `stock_reservations stock_reservations_storage_location_id_fkey`
+- `stock_returns stock_returns_item_id_fkey`
+- `stock_returns stock_returns_received_by_fkey`
+- `stock_returns stock_returns_returned_by_fkey`
+- `stock_returns stock_returns_stock_issue_id_fkey`
+- `stock_returns stock_returns_storage_location_id_fkey`
+- `stock_transfer_history stock_transfer_history_changed_by_fkey`
+- `stock_transfer_history stock_transfer_history_stock_transfer_id_fkey`
+- `stock_transfers stock_transfers_approved_by_fkey`
+- `stock_transfers stock_transfers_batch_id_fkey`
+- `stock_transfers stock_transfers_dispatched_by_fkey`
+- `stock_transfers stock_transfers_from_location_id_fkey`
+- `stock_transfers stock_transfers_item_id_fkey`
+- `stock_transfers stock_transfers_received_by_fkey`
+- `stock_transfers stock_transfers_requested_by_fkey`
+- `stock_transfers stock_transfers_to_location_id_fkey`
+- `stock_wastage stock_wastage_approved_by_fkey`
+- `stock_wastage stock_wastage_batch_id_fkey`
+- `stock_wastage stock_wastage_item_id_fkey`
+- `stock_wastage stock_wastage_order_id_fkey`
+- `stock_wastage stock_wastage_recorded_by_fkey`
+- `stock_wastage stock_wastage_storage_location_id_fkey`
+- `stock_wastage stock_wastage_verified_by_fkey`
+- `stocktake_items stocktake_items_counted_by_fkey`
+- `stocktake_items stocktake_items_item_id_fkey`
+- `stocktake_items stocktake_items_stocktake_id_fkey`
+- `stocktake_items stocktake_items_storage_location_id_fkey`
+- `stocktakes stocktakes_conducted_by_fkey`
+- `stocktakes stocktakes_verified_by_fkey`
+- `stocktakes stocktakes_warehouse_id_fkey`
+- `storage_locations storage_locations_warehouse_id_fkey`
+- `temperature_logs temperature_logs_action_taken_by_fkey`
+- `temperature_logs temperature_logs_recorded_by_fkey`
+- `temperature_logs temperature_logs_reported_to_fkey`
+- `temperature_logs temperature_logs_storage_location_id_fkey`
+- `unit_conversions unit_conversions_from_unit_id_fkey`
+- `unit_conversions unit_conversions_to_unit_id_fkey`
+
+**Constraints (79)**
+- `batch_storage batch_storage_pkey`
+- `cycle_count_schedules cycle_count_schedules_pkey`
+- `cycle_count_schedules cycle_count_schedules_schedule_reference_key`
+- `expired_stock expired_stock_expiry_reference_key`
+- `expired_stock expired_stock_pkey`
+- `expiry_monitoring expiry_monitoring_pkey`
+- `goods_receipt_items goods_receipt_items_pkey`
+- `goods_receipts goods_receipts_pkey`
+- `goods_receipts goods_receipts_receipt_reference_key`
+- `inventory_approvals inventory_approvals_pkey`
+- `inventory_audit_logs inventory_audit_logs_pkey`
+- `inventory_documents inventory_documents_document_reference_key`
+- `inventory_documents inventory_documents_pkey`
+- `inventory_valuations inventory_valuations_pkey`
+- `inventory_valuations inventory_valuations_valuation_reference_key`
+- `item_categories item_categories_category_code_key`
+- `item_categories item_categories_pkey`
+- `item_costs item_costs_pkey`
+- `item_reorder_settings item_reorder_settings_pkey`
+- `item_unit_conversions item_unit_conversions_pkey`
+- `items items_item_code_key`
+- `items items_pkey`
+- `meal_inventory_mappings meal_inventory_mappings_pkey`
+- `quality_releases quality_releases_inventory_approval_id_key`
+- `quality_releases quality_releases_pkey`
+- `quality_releases quality_releases_stock_movement_id_key`
+- `reorder_history reorder_history_pkey`
+- `stock_adjustments stock_adjustments_adjustment_reference_key`
+- `stock_adjustments stock_adjustments_pkey`
+- `stock_alerts stock_alerts_alert_reference_key`
+- `stock_alerts stock_alerts_pkey`
+- `stock_balances stock_balances_pkey`
+- `stock_batches stock_batches_pkey`
+- `stock_issues stock_issues_issue_reference_key`
+- `stock_issues stock_issues_pkey`
+- `stock_movement_approvals stock_movement_approvals_pkey`
+- `stock_movements stock_movements_pkey`
+- `stock_receipt_inspections stock_receipt_inspections_pkey`
+- `stock_reconciliation_items stock_reconciliation_items_pkey`
+- `stock_reconciliations stock_reconciliations_pkey`
+- `stock_reconciliations stock_reconciliations_reconciliation_reference_key`
+- `stock_replenishment_requests stock_replenishment_requests_pkey`
+- `stock_replenishment_requests stock_replenishment_requests_replenishment_reference_key`
+- `stock_reservations stock_reservations_pkey`
+- `stock_reservations stock_reservations_reservation_reference_key`
+- `stock_returns stock_returns_pkey`
+- `stock_returns stock_returns_return_reference_key`
+- `stock_transfer_history stock_transfer_history_pkey`
+- `stock_transfers stock_transfers_pkey`
+- `stock_transfers stock_transfers_transfer_reference_key`
+- `stock_wastage stock_wastage_pkey`
+- `stock_wastage stock_wastage_wastage_reference_key`
+- `stocktake_items stocktake_items_pkey`
+- `stocktakes stocktakes_pkey`
+- `stocktakes stocktakes_stocktake_reference_key`
+- `storage_locations storage_locations_pkey`
+- `temperature_logs temperature_logs_pkey`
+- `unit_conversions unit_conversions_pkey`
+- `units_of_measure units_of_measure_pkey`
+- `units_of_measure units_of_measure_unit_code_key`
+- `expiry_monitoring uq_batch_expiry_stage`
+- `batch_storage uq_batch_storage_location`
+- `goods_receipt_items uq_goods_receipt_purchase_item`
+- `meal_inventory_mappings uq_inventory_item_mapping`
+- `stock_batches uq_item_batch_number`
+- `item_reorder_settings uq_item_reorder_setting`
+- `stock_balances uq_item_storage_balance`
+- `item_unit_conversions uq_item_unit_conversion`
+- `meal_inventory_mappings uq_mapping_meal_pair`
+- `meal_inventory_mappings uq_meal_inventory_mapping`
+- `stock_reconciliation_items uq_reconciliation_stocktake_item`
+- `stock_batches uq_stock_batch_item_pair`
+- `stock_batches uq_stock_batches_production_batch`
+- `stocktake_items uq_stocktake_item_location`
+- `stock_reconciliations uq_stocktake_reconciliation`
+- `unit_conversions uq_unit_conversion`
+- `storage_locations uq_warehouse_location`
+- `warehouses warehouses_pkey`
+- `warehouses warehouses_warehouse_code_key`
+
+### `production`
+
+**Tables (8)**
+- `equipment`
+- `equipment_maintenance`
+- `ingredient_usage`
+- `production_batches`
+- `production_orders`
+- `quality_inspections`
+- `recipe_ingredients`
+- `recipes`
+
+**Sequences (8)**
+- `equipment_equipment_id_seq`
+- `equipment_maintenance_maintenance_id_seq`
+- `ingredient_usage_usage_id_seq`
+- `production_batches_production_batch_id_seq`
+- `production_orders_production_order_id_seq`
+- `quality_inspections_inspection_id_seq`
+- `recipe_ingredients_recipe_ingredient_id_seq`
+- `recipes_recipe_id_seq`
+
+**Views (4)**
+- `vw_ingredient_variance`
+- `vw_management_production_report`
+- `vw_production_quality_performance`
+- `vw_production_summary`
+
+**Functions (3)**
+- `deduct_batch_ingredients_on_completion()`
+- `deduct_ingredients_on_completion()`
+- `receive_finished_goods_on_completion()`
+
+**Indexes (7)**
+- `idx_ingredient_usage_batch`
+- `idx_production_batches_date`
+- `idx_production_batches_item`
+- `idx_production_batches_order`
+- `idx_production_batches_recipe`
+- `idx_production_batches_status`
+- `idx_quality_inspections_batch`
+
+**Triggers (3)**
+- `production_batches trg_deduct_batch_ingredients_on_completion`
+- `production_orders trg_deduct_ingredients_on_completion`
+- `production_batches trg_receive_finished_goods_on_completion`
+
+**Foreign keys (24)**
+- `equipment_maintenance equipment_maintenance_equipment_id_fkey`
+- `equipment_maintenance equipment_maintenance_recorded_by_fkey`
+- `equipment equipment_storage_location_id_fkey`
+- `production_batches fk_batch_finished_item`
+- `production_batches fk_batch_output_unit`
+- `production_batches fk_batch_production_order`
+- `production_batches fk_batch_recipe`
+- `production_batches fk_batch_supervisor`
+- `ingredient_usage fk_ingredient_usage_batch`
+- `ingredient_usage fk_ingredient_usage_batch_order`
+- `quality_inspections fk_quality_inspection_batch_order`
+- `quality_inspections fk_quality_inspections_production_batch`
+- `ingredient_usage ingredient_usage_item_id_fkey`
+- `ingredient_usage ingredient_usage_production_order_id_fkey`
+- `ingredient_usage ingredient_usage_recorded_by_fkey`
+- `ingredient_usage ingredient_usage_unit_id_fkey`
+- `production_orders production_orders_order_id_fkey`
+- `production_orders production_orders_recipe_id_fkey`
+- `quality_inspections quality_inspections_inspected_by_fkey`
+- `quality_inspections quality_inspections_production_order_id_fkey`
+- `recipe_ingredients recipe_ingredients_item_id_fkey`
+- `recipe_ingredients recipe_ingredients_recipe_id_fkey`
+- `recipe_ingredients recipe_ingredients_unit_id_fkey`
+- `recipes recipes_meal_id_fkey`
+
+**Constraints (14)**
+- `equipment equipment_equipment_code_key`
+- `equipment_maintenance equipment_maintenance_pkey`
+- `equipment equipment_pkey`
+- `ingredient_usage ingredient_usage_pkey`
+- `production_batches production_batches_batch_number_key`
+- `production_batches production_batches_pkey`
+- `production_orders production_orders_pkey`
+- `quality_inspections quality_inspections_pkey`
+- `recipe_ingredients recipe_ingredients_pkey`
+- `recipe_ingredients recipe_ingredients_recipe_id_item_id_key`
+- `recipes recipes_meal_id_recipe_version_key`
+- `recipes recipes_pkey`
+- `production_batches uq_production_batch_order_pair`
+- `production_batches uq_production_batches_batch_order`
+
+### `sales`
+
+**Tables (33)**
+- `customers`
+- `customer_orders`
+- `order_items`
+- `customer_addresses`
+- `customer_communications`
+- `customer_complaints`
+- `customer_contacts`
+- `customer_feedback`
+- `customer_follow_ups`
+- `delivery_attempts`
+- `delivery_confirmations`
+- `delivery_expenses`
+- `delivery_packaging`
+- `delivery_status_history`
+- `meals`
+- `order_approvals`
+- `order_assignments`
+- `order_audit_log`
+- `order_cancellations`
+- `order_confirmations`
+- `order_deliveries`
+- `order_delivery_addresses`
+- `order_documents`
+- `order_internal_notes`
+- `order_item_customisations`
+- `order_modification_requests`
+- `order_price_adjustments`
+- `order_priorities`
+- `order_sources`
+- `order_status_history`
+- `order_tag_assignments`
+- `order_tags`
+- `returned_meal_inspections`
+
+**Sequences (33)**
+- `customer_addresses_address_id_seq`
+- `customer_communications_communication_id_seq`
+- `customer_complaints_complaint_id_seq`
+- `customer_contacts_contact_id_seq`
+- `customer_feedback_feedback_id_seq`
+- `customer_follow_ups_follow_up_id_seq`
+- `customer_orders_order_id_seq`
+- `customers_customer_id_seq`
+- `delivery_attempts_delivery_attempt_id_seq`
+- `delivery_confirmations_confirmation_id_seq`
+- `delivery_expenses_delivery_expense_id_seq`
+- `delivery_packaging_delivery_packaging_id_seq`
+- `delivery_status_history_delivery_status_history_id_seq`
+- `meals_meal_id_seq`
+- `order_approvals_approval_id_seq`
+- `order_assignments_assignment_id_seq`
+- `order_audit_log_audit_id_seq`
+- `order_cancellations_cancellation_id_seq`
+- `order_confirmations_confirmation_id_seq`
+- `order_deliveries_delivery_id_seq`
+- `order_delivery_addresses_order_delivery_address_id_seq`
+- `order_documents_document_id_seq`
+- `order_internal_notes_note_id_seq`
+- `order_item_customisations_customisation_id_seq`
+- `order_items_order_item_id_seq`
+- `order_modification_requests_modification_id_seq`
+- `order_price_adjustments_adjustment_id_seq`
+- `order_priorities_priority_id_seq`
+- `order_sources_order_source_id_seq`
+- `order_status_history_status_history_id_seq`
+- `order_tag_assignments_order_tag_assignment_id_seq`
+- `order_tags_tag_id_seq`
+- `returned_meal_inspections_inspection_id_seq`
+
+**Views (1)**
+- `vw_management_sales_report`
+
+**Functions (10)**
+- `apply_order_item_modification(integer, integer, integer, text, jsonb)`
+- `enforce_order_status_transition()`
+- `log_delivery_status_change()`
+- `prevent_order_item_deletion_after_progression()`
+- `protect_approved_modification_request()`
+- `protect_progressed_order_item_updates()`
+- `validate_delivery_workflow()`
+- `validate_order_item_mapping()`
+- `validate_order_items_before_progression()`
+- `validate_order_modification_approval()`
+
+**Indexes (2)**
+- `idx_order_audit_modification`
+- `idx_order_items_modification`
+
+**Triggers (9)**
+- `customer_orders trg_enforce_order_status_transition`
+- `order_deliveries trg_log_delivery_status_change`
+- `order_items trg_prevent_order_item_deletion_after_progression`
+- `order_modification_requests trg_protect_approved_modification_request`
+- `order_items trg_protect_progressed_order_item_updates`
+- `order_deliveries trg_validate_delivery_workflow`
+- `order_items trg_validate_order_item_mapping`
+- `customer_orders trg_validate_order_items_before_progression`
+- `order_modification_requests trg_validate_order_modification_approval`
+
+**Foreign keys (81)**
+- `customer_addresses customer_addresses_created_by_fkey`
+- `customer_addresses customer_addresses_customer_id_fkey`
+- `customer_communications customer_communications_communicated_by_fkey`
+- `customer_communications customer_communications_customer_id_fkey`
+- `customer_communications customer_communications_order_id_fkey`
+- `customer_complaints customer_complaints_assigned_to_fkey`
+- `customer_complaints customer_complaints_customer_id_fkey`
+- `customer_complaints customer_complaints_order_id_fkey`
+- `customer_complaints customer_complaints_received_by_fkey`
+- `customer_contacts customer_contacts_created_by_fkey`
+- `customer_contacts customer_contacts_customer_id_fkey`
+- `customer_feedback customer_feedback_customer_id_fkey`
+- `customer_feedback customer_feedback_order_id_fkey`
+- `customer_feedback customer_feedback_received_by_fkey`
+- `customer_follow_ups customer_follow_ups_assigned_to_fkey`
+- `customer_follow_ups customer_follow_ups_communication_id_fkey`
+- `customer_follow_ups customer_follow_ups_customer_id_fkey`
+- `customer_follow_ups customer_follow_ups_order_id_fkey`
+- `customer_orders customer_orders_created_by_fkey`
+- `customer_orders customer_orders_customer_id_fkey`
+- `customer_orders customer_orders_delivery_address_id_fkey`
+- `customers customers_created_by_fkey`
+- `customers customers_updated_by_fkey`
+- `delivery_attempts delivery_attempts_delivery_id_fkey`
+- `delivery_attempts delivery_attempts_handled_by_fkey`
+- `delivery_confirmations delivery_confirmations_delivery_id_fkey`
+- `delivery_confirmations delivery_confirmations_recorded_by_fkey`
+- `delivery_expenses delivery_expenses_delivery_id_fkey`
+- `delivery_expenses delivery_expenses_recorded_by_fkey`
+- `delivery_packaging delivery_packaging_delivery_id_fkey`
+- `delivery_packaging delivery_packaging_recorded_by_fkey`
+- `delivery_status_history delivery_status_history_changed_by_fkey`
+- `delivery_status_history delivery_status_history_delivery_id_fkey`
+- `order_audit_log fk_order_audit_modification`
+- `order_items fk_order_item_meal_mapping`
+- `order_items fk_order_items_modification`
+- `order_approvals order_approvals_approver_id_fkey`
+- `order_approvals order_approvals_order_id_fkey`
+- `order_approvals order_approvals_requested_by_fkey`
+- `order_assignments order_assignments_assigned_by_fkey`
+- `order_assignments order_assignments_assigned_employee_id_fkey`
+- `order_assignments order_assignments_department_id_fkey`
+- `order_assignments order_assignments_order_id_fkey`
+- `order_audit_log order_audit_log_changed_by_fkey`
+- `order_audit_log order_audit_log_order_id_fkey`
+- `order_cancellations order_cancellations_approved_by_fkey`
+- `order_cancellations order_cancellations_order_id_fkey`
+- `order_cancellations order_cancellations_requested_by_fkey`
+- `order_confirmations order_confirmations_confirmed_by_fkey`
+- `order_confirmations order_confirmations_order_id_fkey`
+- `order_deliveries order_deliveries_authorised_by_fkey`
+- `order_deliveries order_deliveries_order_id_fkey`
+- `order_deliveries order_deliveries_verified_by_fkey`
+- `order_delivery_addresses order_delivery_addresses_order_id_fkey`
+- `order_documents order_documents_order_id_fkey`
+- `order_documents order_documents_uploaded_by_fkey`
+- `order_internal_notes order_internal_notes_created_by_fkey`
+- `order_internal_notes order_internal_notes_order_id_fkey`
+- `order_item_customisations order_item_customisations_approved_by_fkey`
+- `order_item_customisations order_item_customisations_order_item_id_fkey`
+- `order_items order_items_meal_id_fkey`
+- `order_items order_items_order_id_fkey`
+- `order_modification_requests order_modification_requests_order_id_fkey`
+- `order_modification_requests order_modification_requests_requested_by_employee_fkey`
+- `order_modification_requests order_modification_requests_reviewed_by_fkey`
+- `order_price_adjustments order_price_adjustments_approved_by_fkey`
+- `order_price_adjustments order_price_adjustments_order_id_fkey`
+- `order_priorities order_priorities_assigned_by_fkey`
+- `order_priorities order_priorities_order_id_fkey`
+- `order_priorities order_priorities_reviewed_by_fkey`
+- `order_sources order_sources_order_id_fkey`
+- `order_sources order_sources_recorded_by_fkey`
+- `order_status_history order_status_history_changed_by_fkey`
+- `order_status_history order_status_history_order_id_fkey`
+- `order_tag_assignments order_tag_assignments_assigned_by_fkey`
+- `order_tag_assignments order_tag_assignments_order_id_fkey`
+- `order_tag_assignments order_tag_assignments_tag_id_fkey`
+- `returned_meal_inspections returned_meal_inspections_decision_by_fkey`
+- `returned_meal_inspections returned_meal_inspections_delivery_id_fkey`
+- `returned_meal_inspections returned_meal_inspections_inspected_by_qc_fkey`
+- `returned_meal_inspections returned_meal_inspections_inspected_by_storekeeper_fkey`
+
+**Constraints (42)**
+- `customer_addresses customer_addresses_pkey`
+- `customer_communications customer_communications_pkey`
+- `customer_complaints customer_complaints_pkey`
+- `customer_contacts customer_contacts_pkey`
+- `customer_feedback customer_feedback_pkey`
+- `customer_follow_ups customer_follow_ups_pkey`
+- `customer_orders customer_orders_order_reference_key`
+- `customer_orders customer_orders_pkey`
+- `customers customers_pkey`
+- `delivery_attempts delivery_attempts_pkey`
+- `delivery_confirmations delivery_confirmations_pkey`
+- `delivery_expenses delivery_expenses_pkey`
+- `delivery_packaging delivery_packaging_pkey`
+- `delivery_status_history delivery_status_history_pkey`
+- `meals meals_pkey`
+- `order_approvals order_approvals_pkey`
+- `order_assignments order_assignments_pkey`
+- `order_audit_log order_audit_log_pkey`
+- `order_cancellations order_cancellations_order_id_key`
+- `order_cancellations order_cancellations_pkey`
+- `order_confirmations order_confirmations_order_id_key`
+- `order_confirmations order_confirmations_pkey`
+- `order_deliveries order_deliveries_pkey`
+- `order_delivery_addresses order_delivery_addresses_order_id_key`
+- `order_delivery_addresses order_delivery_addresses_pkey`
+- `order_documents order_documents_pkey`
+- `order_internal_notes order_internal_notes_pkey`
+- `order_item_customisations order_item_customisations_pkey`
+- `order_items order_items_pkey`
+- `order_modification_requests order_modification_requests_pkey`
+- `order_price_adjustments order_price_adjustments_pkey`
+- `order_priorities order_priorities_order_id_key`
+- `order_priorities order_priorities_pkey`
+- `order_sources order_sources_order_id_key`
+- `order_sources order_sources_pkey`
+- `order_status_history order_status_history_pkey`
+- `order_tag_assignments order_tag_assignments_pkey`
+- `order_tags order_tags_pkey`
+- `order_tags order_tags_tag_name_key`
+- `returned_meal_inspections returned_meal_inspections_pkey`
+- `delivery_attempts uq_delivery_attempt_number`
+- `order_tag_assignments uq_order_tag`
+
+## 3. Notes
+
+- `SEQUENCE OWNED BY` and `DEFAULT` entries describe sequence ownership/default metadata; they are not counted as separate sequence objects in the summary.
+- Foreign keys are listed separately from other constraints.
+- The dump contains six application schemas in scope.
+- This is a structural inventory only; business workflow validation and live-database comparison remain separate tasks.
