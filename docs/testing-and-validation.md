@@ -97,6 +97,7 @@ Testing also identified areas requiring further development:
 - Some production order and batch status information requires improved synchronisation.
 - A redundant unique-index pair requires review.
 - Some business modules have not yet been fully exercised.
+- Bank reconciliation matching and closure records were examined, but bank statement source records and bank transaction tables were empty during validation. Therefore, the complete bank reconciliation workflow has not yet been validated end to end.
 
 ## 10. Overall Assessment
 
