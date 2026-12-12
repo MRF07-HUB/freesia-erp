@@ -103,6 +103,9 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 ## Repository Structure
 
 ```text
+## Repository Structure
+
+```text
 freesia-erp/
 ├── README.md
 ├── docs/
