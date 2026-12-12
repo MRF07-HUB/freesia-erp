@@ -89,7 +89,7 @@ Planned improvements:
 
 Future portfolio activities:
 
-- Add screenshots of important database objects and query results.
+- Expand screenshot coverage of important database objects, reports and query results.
 - Document representative SQL queries.
 - Include workflow testing evidence.
 - Improve the GitHub README.
