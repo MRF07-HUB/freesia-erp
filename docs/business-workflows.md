@@ -113,4 +113,44 @@ Main activities:
 2. Record supplier payments.
 3. Track outstanding supplier liabilities.
 4. Review customer receivables.
-5. Perform bank
+5. Review bank reconciliation records and matching controls.
+6. Review financial-period checklists.
+7. Record and monitor outstanding follow-up actions.
+8. Complete management review and period-close approvals.
+
+**Key controls:**
+- Supplier payment approval and reversal controls.
+- Customer payment and receivables tracking.
+- Bank reconciliation matching, exception and correction controls.
+- Financial-period checklists.
+- Management review and approval.
+- Outstanding action tracking.
+
+**Implementation note:** Bank reconciliation matching and closure test records were reviewed. However, bank statement source records and bank transaction tables were empty during the documented validation. General-ledger and financial statement support also require further implementation.
+
+## 8. Departmental Responsibilities
+
+The system supports coordination across:
+- Management
+- Procurement
+- Inventory and Store
+- Production
+- Quality Control
+- Customer Service
+- Dispatch
+- Finance
+- Human Resources
+
+## 9. Workflow Integration
+
+The workflows are connected rather than operating independently.
+
+For example:
+
+A purchase order supports goods receipt, goods receipt updates inventory, inventory supplies production, production creates finished goods, sales generates customer demand, dispatch fulfils orders, and finance supports payment and period-close controls.
+
+## 10. Conclusion
+
+FREESIA ERP demonstrates how PostgreSQL can support integrated business operations through relational database design, SQL queries, stored functions, triggers, constraints and reporting structures.
+
+The workflows have been tested, with identified limitations documented for future improvement.
