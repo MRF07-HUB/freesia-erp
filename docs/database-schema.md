@@ -127,6 +127,19 @@ Validation completed:
 
 One redundant unique-index pair was identified on the production batches table and documented for review.
 
+## 5.1 Implementation and Validation Notes
+
+The presence of database tables, functions, views and other structures does not necessarily mean that every business workflow is fully implemented or validated.
+
+The validation process identified the following areas for further development:
+
+- Bank statement source records and bank transaction records were empty during validation.
+- General-ledger functionality and financial statement support require further development.
+- Production order status synchronisation requires improvement where production batches have been completed.
+- Some delivery history and supporting operational evidence records remain incomplete.
+
+These limitations are documented to distinguish implemented database structures from workflows that still require further testing or development.
+
 ## 6. Supporting SQL Documentation
 
 The repository includes SQL documentation files covering:
