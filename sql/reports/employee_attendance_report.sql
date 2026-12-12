@@ -1,23 +1,25 @@
-
 -- FREESIA ERP
 -- Employee Attendance Report
--- Summarises employee attendance records,
--- attendance status and recorded working hours.
+-- Includes employee details.
 
 SELECT
-    attendance_id,
-    employee_id,
-    attendance_date,
+    ea.attendance_id,
+    ea.employee_id,
 
-    time_in,
-    time_out,
+    e.first_name || ' ' || e.last_name AS employee_name,
+    e.department_id,
+    e.job_title,
+
+    ea.attendance_date,
+    ea.time_in,
+    ea.time_out,
 
     CASE
-        WHEN time_in IS NOT NULL
-         AND time_out IS NOT NULL
+        WHEN ea.time_in IS NOT NULL
+         AND ea.time_out IS NOT NULL
         THEN ROUND(
             (
-                EXTRACT(EPOCH FROM (time_out - time_in))
+                EXTRACT(EPOCH FROM (ea.time_out - ea.time_in))
                 / 3600.0
             )::numeric,
             2
@@ -25,23 +27,27 @@ SELECT
         ELSE NULL
     END AS hours_worked,
 
-    attendance_status,
-    remarks,
-    recorded_by,
-    created_at,
+    ea.attendance_status,
+    ea.remarks,
+    ea.recorded_by,
 
     CASE
-        WHEN attendance_status ILIKE '%absent%'
+        WHEN ea.attendance_status ILIKE '%absent%'
             THEN 'ABSENT'
-        WHEN time_in IS NULL
+        WHEN ea.time_in IS NULL
             THEN 'MISSING TIME IN'
-        WHEN time_out IS NULL
+        WHEN ea.time_out IS NULL
             THEN 'MISSING TIME OUT'
         ELSE 'ATTENDANCE RECORDED'
-    END AS attendance_review_status
+    END AS attendance_review_status,
 
-FROM hr.employee_attendance
+    ea.created_at
+
+FROM hr.employee_attendance ea
+
+LEFT JOIN core.employees e
+    ON ea.employee_id = e.employee_id
 
 ORDER BY
-    attendance_date DESC,
-    employee_id;
+    ea.attendance_date DESC,
+    employee_name;
