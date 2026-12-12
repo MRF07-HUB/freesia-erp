@@ -100,13 +100,36 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 ## Repository Structure
 
 ```text
+## Repository Structure
+
+```text
 freesia-erp/
 ├── README.md
 ├── docs/
-├── sql/
-│   └── schema/
-└── screenshots/
+│   ├── README.md
+│   ├── business-workflows.md
+│   ├── database-schema.md
+│   ├── database-validation-report.md
+│   ├── future-improvements.md
+│   ├── project-overview.md
+│   ├── testing-and-validation.md
+│   └── screenshots/
+│       ├── 01-database-architecture.png
+│       ├── 02-procurement-workflow.png
+│       ├── 03-inventory-management.png
+│       ├── 04-production-management.png
+│       ├── 05-sales-and-payments.png
+│       └── 06-finance-period-closing.png
+└── sql/
+    ├── functions/
+    ├── reports/
+    ├── schema/
+    ├── test-scripts/
+    ├── triggers/
+    └── views/
 ```
+
+The SQL folders contain the project's database scripts and supporting queries.
 
 ## Project Purpose
 
