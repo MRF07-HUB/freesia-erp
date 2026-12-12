@@ -100,12 +100,6 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 ## Repository Structure
 
 ```text
-## Repository Structure
-
-```text
-## Repository Structure
-
-```text
 freesia-erp/
 ├── README.md
 ├── docs/
@@ -133,7 +127,6 @@ freesia-erp/
 ```
 
 The SQL folders contain the project's database scripts and supporting queries.
-
 ## Project Purpose
 
 This project demonstrates practical SQL and PostgreSQL skills applied to business operations, ERP process design, inventory management, production workflows, financial controls, database management and management reporting.
