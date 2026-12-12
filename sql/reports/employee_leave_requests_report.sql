@@ -1,39 +1,45 @@
 -- FREESIA ERP
 -- Employee Leave Requests Report
--- Summarises leave periods, approval decisions
--- and outstanding leave requests.
+-- Includes employee details and leave approval information.
 
 SELECT
-    leave_request_id,
-    employee_id,
-    leave_type,
+    lr.leave_request_id,
+    lr.employee_id,
 
-    start_date,
-    end_date,
+    e.first_name || ' ' || e.last_name AS employee_name,
+    e.department_id,
+    e.job_title,
 
-    (end_date - start_date) + 1 AS leave_days,
+    lr.leave_type,
+    lr.start_date,
+    lr.end_date,
 
-    reason,
-    request_date,
-    approval_status,
-    approved_by,
-    approval_date,
-    approval_comments,
+    (lr.end_date - lr.start_date) + 1 AS leave_days,
+
+    lr.reason,
+    lr.request_date,
+    lr.approval_status,
+    lr.approved_by,
+    lr.approval_date,
+    lr.approval_comments,
 
     CASE
-        WHEN approval_status ILIKE '%pending%'
+        WHEN lr.approval_status ILIKE '%pending%'
             THEN 'AWAITING APPROVAL'
-        WHEN approval_status ILIKE '%approved%'
+        WHEN lr.approval_status ILIKE '%approved%'
             THEN 'APPROVED'
-        WHEN approval_status ILIKE '%reject%'
+        WHEN lr.approval_status ILIKE '%reject%'
             THEN 'REJECTED'
         ELSE 'REVIEW STATUS'
     END AS leave_review_status,
 
-    created_at
+    lr.created_at
 
-FROM hr.employee_leave_requests
+FROM hr.employee_leave_requests lr
+
+LEFT JOIN core.employees e
+    ON lr.employee_id = e.employee_id
 
 ORDER BY
-    request_date DESC,
-    employee_id;
+    lr.request_date DESC,
+    employee_name;
