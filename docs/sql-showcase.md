@@ -1,4 +1,4 @@
-FREESIA ERP – SQL Showcase
+FREESIA ERP — SQL Showcase
 
 Overview
 
@@ -67,9 +67,11 @@ SQL techniques demonstrated:
 
 5. Supplier Delivery Performance Report
 
-Purpose: Evaluates supplier delivery reliability using received orders, on-time deliveries and late deliveries.
+SQL file: supplier_delivery_performance.sql
 
 Source view: finance.vw_supplier_delivery_performance
+
+Purpose: Evaluates supplier delivery reliability using received orders, on-time deliveries and late deliveries.
 
 SQL techniques demonstrated:
 
@@ -117,7 +119,7 @@ Management	Tracks business performance
 Inventory	Identifies stock shortages
 Finance	Monitors supplier obligations
 Production	Measures output against plans
-Procurement	Evaluates supplier reliability
+Procurement	Evaluates supplier delivery reliability
 Sales	Monitors customer order fulfilment
 
 Project Scope
