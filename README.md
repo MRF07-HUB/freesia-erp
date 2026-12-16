@@ -125,41 +125,55 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 
 Repository Structure
 
+
 freesia-erp/
 │
 ├── README.md
+│
 ├── docs/
 │   ├── README.md
-│   ├── business-workflows.md
-│   ├── database-schema.md
-│   ├── database-validation-report.md
-│   ├── future-improvements.md
+│   ├── project-case-study.md
 │   ├── project-overview.md
-│   ├── project-architecture.md
-│   ├── sql-showcase.md
+│   ├── project-overview-detailed.md
+│   ├── database-schema.md
+│   ├── database-schema-overview.md
+│   ├── database-validation-report.md
+│   ├── business-workflows.md
 │   ├── testing-and-validation.md
+│   ├── testing-summary.md
+│   ├── sql-showcase.md
+│   ├── future-improvements.md
+│   ├── project-architecture.md
+│   │
+│   ├── diagrams/
+│   │   ├── freesia-erp-architecture.mmd
+│   │   ├── governance-security-audit-trail.mmd
+│   │   ├── inventory-to-control.mmd
+│   │   ├── order-to-delivery.mmd
+│   │   ├── people-to-operations.mmd
+│   │   ├── procure-to-inventory.mmd
+│   │   ├── production-to-finished-goods.mmd
+│   │   └── record-to-report.mmd
+│   │
 │   └── screenshots/
+│       ├── README.md
+│       ├── 01-database-architecture.png
+│       ├── 02-procurement-workflow.png
+│       ├── 03-inventory-management.png
+│       ├── 04-production-management.png
+│       ├── 05-sales-and-payments.png
+│       └── 06-finance-period-closing.png
 │
-├── sql/
-│   ├── functions/
-│   ├── reports/
-│   ├── schema/
-│   ├── test-scripts/
-│   ├── triggers/
-│   └── views/
-│
-├── freesia-erp-architecture.mmd
-├── governance-security-audit-trail.mmd
-├── inventory-to-control.mmd
-├── order-to-delivery.mmd
-├── people-to-operations.mmd
-├── procure-to-inventory.mmd
-├── production-to-finished-goods.mmd
-├── project-case-study.md
-├── project-overview.md
-├── record-to-report.mmd
-├── schema-overview.md
-└── testing-summary.md
+└── sql/
+    ├── schema/
+    │   └── finance_purchase_requests.sql
+    ├── functions/
+    ├── procedures/
+    ├── reports/
+    ├── test-scripts/
+    ├── triggers/
+    └── views/
+
 
 The repository contains SQL scripts, database documentation, architecture diagrams, workflow models and testing evidence.
 
