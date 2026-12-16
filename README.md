@@ -125,7 +125,9 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 
 Repository Structure
 
+## Repository Structure
 
+```text
 freesia-erp/
 │
 ├── README.md
@@ -134,12 +136,26 @@ freesia-erp/
 │   ├── README.md
 │   ├── business-workflows.md
 │   ├── database-schema.md
+│   ├── database-schema-overview.md
 │   ├── database-validation-report.md
 │   ├── future-improvements.md
 │   ├── project-architecture.md
+│   ├── project-case-study.md
 │   ├── project-overview.md
+│   ├── project-overview-detailed.md
 │   ├── sql-showcase.md
 │   ├── testing-and-validation.md
+│   ├── testing-summary.md
+│   │
+│   ├── diagrams/
+│   │   ├── freesia-erp-architecture.mmd
+│   │   ├── governance-security-audit-trail.mmd
+│   │   ├── inventory-to-control.mmd
+│   │   ├── order-to-delivery.mmd
+│   │   ├── people-to-operations.mmd
+│   │   ├── procure-to-inventory.mmd
+│   │   ├── production-to-finished-goods.mmd
+│   │   └── record-to-report.mmd
 │   │
 │   └── screenshots/
 │       ├── README.md
@@ -150,30 +166,15 @@ freesia-erp/
 │       ├── 05-sales-and-payments.png
 │       └── 06-finance-period-closing.png
 │
-├── sql/
-│   ├── schema/
-│   ├── functions/
-│   ├── procedures/
-│   ├── reports/
-│   ├── test-scripts/
-│   ├── triggers/
-│   └── views/
-│
-├── freesia-erp-architecture.mmd
-├── governance-security-audit-trail.mmd
-├── inventory-to-control.mmd
-├── order-to-delivery.mmd
-├── people-to-operations.mmd
-├── procure-to-inventory.mmd
-├── production-to-finished-goods.mmd
-├── record-to-report.mmd
-│
-├── project-case-study.md
-├── project-overview.md
-├── schema-overview.md
-└── testing-summary.md
-
-
+└── sql/
+    ├── schema/
+    ├── functions/
+    ├── procedures/
+    ├── reports/
+    ├── test-scripts/
+    ├── triggers/
+    └── views/
+```
 
 The repository contains SQL scripts, database documentation, architecture diagrams, workflow models and testing evidence.
 
