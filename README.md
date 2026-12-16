@@ -132,28 +132,14 @@ freesia-erp/
 │
 ├── docs/
 │   ├── README.md
-│   ├── project-case-study.md
-│   ├── project-overview.md
-│   ├── project-overview-detailed.md
-│   ├── database-schema.md
-│   ├── database-schema-overview.md
-│   ├── database-validation-report.md
 │   ├── business-workflows.md
-│   ├── testing-and-validation.md
-│   ├── testing-summary.md
-│   ├── sql-showcase.md
+│   ├── database-schema.md
+│   ├── database-validation-report.md
 │   ├── future-improvements.md
 │   ├── project-architecture.md
-│   │
-│   ├── diagrams/
-│   │   ├── freesia-erp-architecture.mmd
-│   │   ├── governance-security-audit-trail.mmd
-│   │   ├── inventory-to-control.mmd
-│   │   ├── order-to-delivery.mmd
-│   │   ├── people-to-operations.mmd
-│   │   ├── procure-to-inventory.mmd
-│   │   ├── production-to-finished-goods.mmd
-│   │   └── record-to-report.mmd
+│   ├── project-overview.md
+│   ├── sql-showcase.md
+│   ├── testing-and-validation.md
 │   │
 │   └── screenshots/
 │       ├── README.md
@@ -164,15 +150,29 @@ freesia-erp/
 │       ├── 05-sales-and-payments.png
 │       └── 06-finance-period-closing.png
 │
-└── sql/
-    ├── schema/
-    │   └── finance_purchase_requests.sql
-    ├── functions/
-    ├── procedures/
-    ├── reports/
-    ├── test-scripts/
-    ├── triggers/
-    └── views/
+├── sql/
+│   ├── schema/
+│   ├── functions/
+│   ├── procedures/
+│   ├── reports/
+│   ├── test-scripts/
+│   ├── triggers/
+│   └── views/
+│
+├── freesia-erp-architecture.mmd
+├── governance-security-audit-trail.mmd
+├── inventory-to-control.mmd
+├── order-to-delivery.mmd
+├── people-to-operations.mmd
+├── procure-to-inventory.mmd
+├── production-to-finished-goods.mmd
+├── record-to-report.mmd
+│
+├── project-case-study.md
+├── project-overview.md
+├── schema-overview.md
+└── testing-summary.md
+
 
 
 The repository contains SQL scripts, database documentation, architecture diagrams, workflow models and testing evidence.
