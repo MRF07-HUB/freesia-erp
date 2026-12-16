@@ -1,6 +1,6 @@
-FREESIA ERP — Restaurant Operations & Food Production Management System
+# FREESIA ERP — Restaurant Operations & Food Production Management System
 
-Project Overview
+## Project Overview
 
 FREESIA ERP is an independent PostgreSQL-based ERP portfolio project designed to model the operational and financial workflows of a Nigerian food production and meal delivery business.
 
@@ -10,7 +10,7 @@ It covers procurement, inventory, food production, customer orders, delivery, fi
 
 Project Status: Independent portfolio prototype built with synthetic and test data. It is not a deployed commercial ERP system or an official company system.
 
-Technology Stack
+## Technology Stack
 
 * PostgreSQL 17
 * SQL
@@ -21,7 +21,7 @@ Technology Stack
 * Constraints and foreign keys
 * Transaction and workflow controls
 
-Business Modules
+## Business Modules
 
 Module	Key Areas
 Core	Departments, employees, organizational structure, roles and accounts
@@ -32,7 +32,7 @@ Sales	Customers, orders, invoices, payment verification, modifications and deliv
 Finance	Accounts payable, supplier payments, bank reconciliation, expenses and financial period closing
 HR	Attendance, leave, payroll and salary payment records
 
-Major Business Workflows
+## Major Business Workflows
 
 * Order-to-Delivery
 * Procure-to-Inventory
@@ -42,7 +42,7 @@ Major Business Workflows
 * People-to-Operations
 * Governance, Approval Controls and Audit Trails
 
-Database Design
+## Database Design
 
 The database is organized into six principal business schemas:
 
@@ -55,7 +55,7 @@ The database is organized into six principal business schemas:
 
 The design uses primary keys, foreign keys, unique constraints, check constraints, indexes, functions, triggers and management reporting views.
 
-Key Capabilities Demonstrated
+## Key Capabilities Demonstrated
 
 * Relational database design and normalization
 * Business process modelling using SQL
@@ -69,7 +69,7 @@ Key Capabilities Demonstrated
 * Audit history and management reporting
 * SQL-based operational and financial analysis
 
-SQL Reporting Showcase
+## SQL Reporting Showcase
 
 Six representative SQL reports demonstrate how PostgreSQL supports business monitoring and management decisions.
 
@@ -83,7 +83,7 @@ Sales Order Fulfilment	Monitors customer orders and delivery progress
 
 See the SQL Showcase for the reporting examples and explanations.
 
-Quality Assurance and Testing
+## Quality Assurance and Testing
 
 Workflow tests used synthetic records to evaluate business rules, approval controls, data integrity and process transitions.
 
@@ -100,7 +100,7 @@ Examples include:
 
 Testing demonstrates prototype behavior and is not an independent audit or production certification.
 
-Project Documentation
+## Project Documentation
 
 Document	Description
 Project Case Study	Business problem, implementation and project outcomes
@@ -113,7 +113,7 @@ Testing and Validation	Testing approach and evidence
 Database Validation Report	Database integrity validation
 Future Improvements	Proposed enhancements
 
-Project Limitations
+## Project Limitations
 
 FREESIA ERP is a database portfolio prototype, not a production-ready ERP platform.
 
@@ -178,7 +178,7 @@ freesia-erp/
 
 The repository contains SQL scripts, database documentation, architecture diagrams, workflow models and testing evidence.
 
-Project Purpose
+## Project Purpose
 
 This project demonstrates practical SQL and PostgreSQL skills applied to business operations, ERP process design, inventory management, production workflows, financial controls, database management and management reporting.
 
