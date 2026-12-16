@@ -98,8 +98,12 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 - Test figures must not be treated as audited business results.
 
 ## Repository Structure
+
+```text
 freesia-erp/
+│
 ├── README.md
+│
 ├── docs/
 │   ├── README.md
 │   ├── business-workflows.md
@@ -109,6 +113,13 @@ freesia-erp/
 │   ├── project-overview.md
 │   ├── testing-and-validation.md
 │   └── screenshots/
+│       ├── 01-database-architecture.png
+│       ├── 02-procurement-workflow.png
+│       ├── 03-inventory-management.png
+│       ├── 04-production-management.png
+│       ├── 05-sales-and-payments.png
+│       └── 06-finance-period-closing.png
+│
 ├── sql/
 │   ├── functions/
 │   ├── reports/
@@ -116,6 +127,7 @@ freesia-erp/
 │   ├── test-scripts/
 │   ├── triggers/
 │   └── views/
+│
 ├── freesia-erp-architecture.mmd
 ├── governance-security-audit-trail.mmd
 ├── inventory-to-control.mmd
@@ -126,8 +138,9 @@ freesia-erp/
 ├── project-case-study.md
 ├── project-overview.md
 ├── record-to-report.mmd
-├── schema-overview.md
+├── schema-overview.mmd
 └── testing-summary.md
+```
 
 The SQL folders contain the project's database scripts and supporting queries.
 ## Project Purpose
