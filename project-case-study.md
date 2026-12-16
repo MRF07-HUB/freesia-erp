@@ -1,265 +1,131 @@
-# FREESIA ERP — Project Case Study
+# FREESIA ERP – PostgreSQL Database & ERP Portfolio Project
 
-## 1. Project Background
+## 1. Project Overview
 
-FREESIA ERP is an independent PostgreSQL portfolio project built around a Nigerian food production, restaurant and meal delivery business.
+FREESIA ERP is an independent PostgreSQL-based ERP portfolio prototype designed around the business operations of a Nigerian food production and meal-delivery company.
 
-The project explores how a relational database can support interconnected business activities, including customer orders, procurement, inventory management, food production, finance, employee administration and management reporting.
+The project demonstrates how relational database technology can organise business information, support operational workflows and provide structured reporting across different departments.
 
-The objective was to move beyond isolated SQL exercises and develop a practical database system that models business processes, data integrity and internal controls.
+**Technology stack**
+- PostgreSQL 17
+- SQL
+- pgAdmin 4
+- GitHub
 
-## 2. Business Challenges Addressed
+## 2. Business Problem
 
-The business scenario presented several operational challenges:
+Food production and meal-delivery businesses manage several connected activities, including procurement, inventory, production, quality control, customer orders, delivery and financial records.
 
-- Maintaining accurate stock records for ingredients, packaging and finished goods.
-- Coordinating customer orders with payment, production and delivery.
-- Tracking supplier purchases and goods received.
-- Monitoring production material consumption and product quality.
-- Preventing unauthorised financial and operational changes.
-- Maintaining reliable records of approvals and business activities.
-- Providing management with useful operational and financial information.
+When these activities are managed using disconnected records, it can become difficult to maintain consistent information, monitor stock movements, track business transactions and prepare management reports.
 
-The project addresses these challenges through structured database design and controlled business workflows.
+FREESIA ERP was designed as a database prototype to demonstrate how these business activities can be organised within a connected relational database.
 
 ## 3. Database Architecture
 
-The database was developed using PostgreSQL 17 and organised into six principal business schemas.
+The database is organised into six schemas:
 
-| Schema | Business Function |
+| Schema | Business purpose |
 |---|---|
-| Core | Shared organisational records, employees and departments |
-| HR | Workforce administration |
-| Sales | Customers, orders, order items and deliveries |
-| Finance | Invoices, payments, approvals and financial controls |
-| Inventory | Stock records, receipts, movements and valuation |
-| Production | Recipes, batches, material consumption and quality control |
+| Core | Departments, employees, roles and accounts |
+| Finance | Financial controls, invoices, payments and accounting records |
+| HR | Employee attendance, leave and payroll |
+| Inventory | Stock, warehouses, receipts and inventory movements |
+| Production | Recipes, production orders, ingredient usage and quality |
+| Sales | Customers, orders, invoices and delivery activities |
 
-The modular structure separates business responsibilities while maintaining relationships between the different operational areas.
+The schemas use relational database structures and table relationships to organise information across business functions.
 
-## 4. Solutions Implemented
+## 4. Key Features Developed
 
-### 4.1 Sales and Customer Order Management
+### Procurement and Supplier Management
+- Purchase requests and approvals.
+- Purchase orders and supplier records.
+- Goods receipt and inspection.
+- Supplier delivery and quality reporting.
 
-The sales module models customer records, orders, order items, modifications and deliveries.
+### Inventory Management
+- Stock balances and inventory movements.
+- Warehouse and storage-location controls.
+- Available stock and quarantine tracking.
+- Inventory valuation and stock reporting.
 
-Implemented capabilities include:
+### Production Management
+- Product recipes and production batches.
+- Ingredient usage and stock deduction.
+- Finished-goods receipt.
+- Production quality inspections.
 
-- Customer and order records.
-- Order item quantities and pricing.
-- Controlled order modifications.
-- Approval of selected modification requests.
-- Delivery status tracking.
-- Delivery status history.
+### Sales and Customer Operations
+- Customer records and orders.
+- Order processing and invoicing.
+- Customer payment verification.
+- Delivery and order-management records.
 
-Database validation rules help protect completed transactions from unauthorised changes.
+### Finance and Reporting
+- Supplier invoices and payments.
+- Customer invoice and collection reporting.
+- Financial period-closing controls.
+- Management reporting and reconciliation controls.
 
-### 4.2 Procurement and Inventory Management
+## 5. SQL and Database Implementation
 
-The inventory and procurement workflows model how materials enter, move through and leave the business.
+The project involved developing and working with:
 
-Implemented capabilities include:
+- Relational database tables.
+- Primary keys and foreign-key constraints.
+- Database views.
+- SQL functions.
+- Database triggers.
+- Reporting queries.
+- Workflow and transaction controls.
 
-- Inventory item records.
-- Supplier purchasing workflows.
-- Goods receipt records.
-- Stock movement tracking.
-- Inventory valuation.
-- Minimum stock monitoring.
-- Quarantine and quality-hold locations.
+A collection of 46 SQL reporting scripts was developed across procurement, inventory, production, finance, HR, sales and management reporting.
 
-The project includes ingredients such as rice, chicken and cooking oil, as well as packaging materials and finished food products.
+## 6. Testing and Validation
 
-### 4.3 Production Management
+The project included testing of selected business workflows, database objects and reporting queries.
 
-The production module models food preparation using defined recipes and production batches.
+The database validation exercise recorded:
+- 498 validated foreign-key constraints.
+- Zero unvalidated foreign-key constraints.
+- Zero tables without primary keys.
+- Zero invalid indexes.
+- Successful sequence-alignment checks.
 
-Implemented capabilities include:
+Selected workflows included procurement approvals, goods receipt, inventory updates, production batches, quality inspections, customer orders, invoicing and payment controls.
 
-- Standard production recipes.
-- Production batch records.
-- Planned and actual material consumption.
-- Production output tracking.
-- Quality inspection results.
-- Quarantine of rejected or non-conforming output.
-- Production variance reporting.
+Some reporting queries returned zero rows because their underlying tables contained no test records. Successful execution confirms query execution, not populated business results for every report.
 
-A frozen jollof rice production workflow was used to demonstrate recipe-based material requirements, batch processing and quality inspection.
+## 7. Project Outcomes and Learning
 
-### 4.4 Finance and Payment Controls
+Through this project, I developed practical experience in:
 
-The finance module explores customer invoicing, payment recording, independent verification and approval workflows.
+- PostgreSQL database design.
+- SQL querying and reporting.
+- Relational data modelling.
+- Database constraints and relationships.
+- Views, functions and triggers.
+- Business workflow modelling.
+- Database testing and validation.
+- Technical documentation.
+- Using GitHub to maintain a technical portfolio.
 
-Implemented capabilities include:
+The project also strengthened my understanding of how database systems can support procurement, inventory, production, sales and financial operations.
 
-- Customer invoices.
-- Customer payment records.
-- Payment verification.
-- Supplier invoice and payment tracking.
-- Approval authority validation.
-- Financial period-close controls.
-- Management follow-up reporting.
+## 8. Limitations and Future Improvements
 
-A key design principle is separation of duties: the employee recording a customer payment must not also independently verify that same payment.
+FREESIA ERP remains an independent portfolio prototype and is not deployed for live commercial operations.
 
-### 4.5 Governance and Audit Trail
+Further development areas include:
+- More complete general-ledger and financial statement functionality.
+- Expanded bank reconciliation testing using populated statement data.
+- Production order status synchronisation.
+- More complete delivery and operational evidence.
+- Expanded HR and payroll workflows.
+- Additional populated test scenarios and reporting validation.
 
-Database functions, triggers, constraints and audit records support controlled business operations.
+## 9. Project Repository
 
-Examples include:
+**GitHub:** https://github.com/MRF07-HUB/freesia-erp
 
-- Validation of employee approval authority.
-- Controlled business status transitions.
-- Independent payment verification.
-- Protection against unauthorised modifications.
-- Tracking of operational status changes.
-- Recording of approval and verification activities.
-
-These controls demonstrate how database-level rules can help enforce business procedures.
-
-## 5. End-to-End Workflow Testing
-
-Selected business workflows were tested using synthetic demonstration records.
-
-### Customer Order to Delivery
-
-The testing covered:
-
-1. Customer order processing.
-2. Customer invoice generation.
-3. Payment recording.
-4. Independent payment verification.
-5. Invoice payment status update.
-6. Delivery authorisation.
-7. Delivery status progression.
-8. Delivery history recording.
-
-A test workflow demonstrated the progression from a pending delivery through dispatch and transit to delivered status.
-
-The delivery workflow test was performed within a transaction and rolled back after verification. The temporary delivery and its associated history records were therefore not retained as permanent operational transactions.
-
-### Payment Verification
-
-Testing confirmed that the system's payment verification controls distinguish between the employee recording a payment and the independent verifier.
-
-Invalid verification attempts were rejected by the applicable business rules.
-
-### Order Modification
-
-Testing covered controlled order item modifications, approval of permitted changes and protection of generated line totals from direct unauthorised updates.
-
-## 6. Financial Period-Close Demonstration
-
-The project includes a November 2026 financial period-close workflow.
-
-The close record demonstrated:
-
-| Control Measure | Result |
-|---|---:|
-| Mandatory controls | 16 |
-| Controls completed and reviewed | 16 |
-| Completion rate | 100% |
-| Follow-up actions | 7 |
-| Critical follow-ups | 3 |
-| High-priority follow-ups | 3 |
-| Medium-priority follow-ups | 1 |
-
-The close workflow was formally closed on 28 November 2026.
-
-Importantly, completing the mandatory close controls did not mean every financial issue had been resolved. Outstanding follow-up actions remained separately tracked, including sales reconciliation, supplier liabilities, inventory valuation, production costing and general-ledger readiness.
-
-This demonstrates the distinction between completing a control review and achieving full financial statement readiness.
-
-## 7. Management Reporting
-
-The project includes management reporting across key business functions.
-
-Examples include:
-
-- Customer collection reporting.
-- Management KPI reporting.
-- Inventory valuation and stock monitoring.
-- Production summaries and variance reporting.
-- Sales management reporting.
-- Employee workload and management action reporting.
-- Financial close and risk monitoring.
-
-These reports demonstrate how database views can transform operational records into information useful for business oversight.
-
-## 8. Quality Assurance Approach
-
-Testing focused on the integrity of business rules and selected operational workflows.
-
-The approach included:
-
-- Testing valid and invalid database operations.
-- Checking foreign key and constraint behaviour.
-- Testing controlled workflow transitions.
-- Testing payment separation-of-duties rules.
-- Testing approval authority validation.
-- Reviewing audit history.
-- Testing selected reporting views.
-- Using transactions and rollbacks for temporary end-to-end tests.
-
-The purpose was to establish that selected controls behaved as designed, rather than claim that every possible production scenario had been fully tested.
-
-## 9. Technical Implementation
-
-**Database:** PostgreSQL 17
-
-**Query language:** SQL
-
-**Procedural language:** PL/pgSQL
-
-**Development environment:** pgAdmin
-
-Key technical concepts applied:
-
-- Relational database design.
-- Primary and foreign keys.
-- Constraints and indexes.
-- Database functions and triggers.
-- Views and reporting queries.
-- Transaction management.
-- Role and privilege configuration.
-- Audit trail design.
-- Business workflow validation.
-- Data integrity controls.
-
-## 10. Project Limitations and Future Development
-
-FREESIA ERP is an independent portfolio prototype, not a fully deployed commercial ERP platform.
-
-Some areas require further development before production use:
-
-- Stronger authentication and employee identity management.
-- More comprehensive application-level security.
-- Complete general-ledger integration.
-- Fully substantiated financial statements.
-- More comprehensive production labour and overhead costing.
-- Additional operational testing and deployment controls.
-
-The database demonstrates selected business controls, but database permissions and session-based employee identity mechanisms should not be mistaken for a complete production security architecture.
-
-## 11. Professional Skills Demonstrated
-
-This project demonstrates practical experience and learning in:
-
-- PostgreSQL database development.
-- Advanced SQL and PL/pgSQL.
-- Relational database architecture.
-- Business process modelling.
-- ERP workflow design.
-- Inventory and warehouse management concepts.
-- Procurement and production operations.
-- Financial controls and reporting.
-- Data integrity and audit trails.
-- Management information systems.
-
-## 12. Conclusion
-
-FREESIA ERP demonstrates how PostgreSQL and SQL can be applied to interconnected business operations.
-
-The project brings together database architecture, operational workflows, inventory management, production processes, finance controls and management reporting in one practical portfolio system.
-
-It represents the application of database skills to business problems, with particular attention to data integrity, accountability, workflow control and operational visibility.
+**Project status:** Independent portfolio prototype using synthetic/test data. Not a deployed commercial ERP system.
