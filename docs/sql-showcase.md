@@ -54,7 +54,7 @@ The reports demonstrate how PostgreSQL can support management decision-making, f
 
 **SQL File:** ‘sql/reports/production_summary_report.sql’
 
-**Source View: production.vw_production_summary**
+**Source View:** ‘production.vw_production_summary’
 
 **Purpose:** Compares planned and actual production quantities and identifies production variances.
 
@@ -82,9 +82,9 @@ The reports demonstrate how PostgreSQL can support management decision-making, f
 
 ## 6. Sales Order Fulfilment Report
 
-**SQL File:** sql/reports/sales_order_fulfilment.sql
+**SQL File:** ‘sql/reports/sales_order_fulfilment.sql’
 
-**Source View:** sales.vw_management_sales_report
+**Source View:** ‘sales.vw_management_sales_report’
 
 **Purpose:** Summarises customer orders, order values, production schedules, and expected delivery dates.
 
