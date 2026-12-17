@@ -1,4 +1,4 @@
-FREESIA ERP – Database Architecture
+FREESIA ERP — Database Architecture
 
 1. Introduction
 
@@ -40,15 +40,23 @@ The project applies the following database design principles:
 * Workflow and transaction controls.
 * Structured data organisation across business schemas.
 
-5. Technology
+5. Technology Stack
 
-* PostgreSQL 17
-* SQL
-* pgAdmin 4
-* GitHub
+Technology	Purpose
+PostgreSQL 17	Relational database management system
+SQL	Database definition, queries and business logic
+pgAdmin 4	Database administration and management
+GitHub	Source code management and project documentation
 
 6. Architecture Scope
 
 This document presents the logical business architecture and responsibilities of the six schemas. It is not intended to represent every individual database table or foreign-key relationship.
 
 FREESIA ERP is an independent portfolio prototype developed with synthetic/test data and is not deployed as a live commercial system.
+
+⸻
+
+Project: FREESIA ERP
+Database: PostgreSQL 17
+Architecture: Modular relational database architecture
+Project Status: Portfolio prototype
