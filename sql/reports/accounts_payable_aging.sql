@@ -1,26 +1,24 @@
 
 -- FREESIA ERP
 -- Accounts Payable Aging Report
--- Tracks supplier invoice balances and overdue payments.
+-- Tracks outstanding supplier invoice balances and overdue payments.
 
 SELECT
     invoice_reference,
     supplier_name,
     invoice_date,
     due_date,
-
     invoice_amount,
     total_paid,
     outstanding_balance,
-
     days_past_due,
     aging_category,
 
     CASE
-        WHEN outstanding_balance <= 0
-            THEN 'FULLY PAID'
         WHEN days_past_due > 0
             THEN 'OVERDUE'
+        WHEN days_past_due = 0
+            THEN 'DUE TODAY'
         ELSE 'NOT YET DUE'
     END AS payment_status
 
