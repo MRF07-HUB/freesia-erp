@@ -123,8 +123,6 @@ FREESIA ERP is a database portfolio prototype, not a production-ready ERP platfo
 * The project has not undergone a formal external security audit.
 * Test figures must not be treated as audited business results.
 
-Repository Structure
-
 ## Repository Structure
 
 ```text
