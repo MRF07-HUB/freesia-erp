@@ -112,6 +112,7 @@ Business Workflows	Operational workflow documentation
 Testing and Validation	Testing approach and evidence
 Database Validation Report	Database integrity validation
 Future Improvements	Proposed enhancements
+- KPI Dashboard and Reporting: Excel-based KPI calculations, management dashboard, charts, and business performance analysis ([View Documentation](docs/kpi-dashboard-and-reporting.md))
 
 ## Project Limitations
 
